@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Инструкции ZnakScan: Bluetooth-сканер для 1С, МОСТ с папками In/Out, relay, 1С на сервере и токен Честного ЗНАКа.">
+  <title>Инструкции ZnakScan</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ZS</span>
+        <span class="brand-name">ZnakScan</span>
+      </div>
+      <h1>Инструкции</h1>
+      <p class="lead">Подключение телефона к 1С, МОСТ, relay и токен Честного ЗНАКа. Выберите сценарий — дальше пошагово, со скриншотами.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="start" aria-labelledby="start-title">
+      <h2 id="start-title">С чего начать</h2>
+      <div class="start-grid">
+        <div>
+          <b>Только вводить коды в 1С</b>
+          <span>Bluetooth-сканер: без интернета и МОСТа.</span>
+        </div>
+        <div>
+          <b>Нужны задания и результаты</b>
+          <span>МОСТ: папки In/Out на одном ПК или в локальной сети.</span>
+        </div>
+        <div>
+          <b>Телефон вне офиса</b>
+          <span>Relay: МОСТ через интернет, ПК должен быть включён.</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="all-title">
+      <div class="section-head">
+        <h2 id="all-title">Все инструкции</h2>
+        <span class="count">5</span>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="bt-scanner-1c/">
+          <span class="badge badge--green">1</span>
+          <span class="card-body">
+            <span class="card-kicker">Автономно</span>
+            <strong>Bluetooth-сканер для 1С</strong>
+            <span class="card-text">Телефон как COM-сканер: сопряжение, COM-порт, драйвер 1С. Интернет не нужен.</span>
+            <span class="card-meta">15–20 минут · новичок</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card" href="bridge-in-out/">
+          <span class="badge badge--blue">2</span>
+          <span class="card-body">
+            <span class="card-kicker">Локальная сеть</span>
+            <strong>МОСТ + папки In/Out</strong>
+            <span class="card-text">Задания и результаты через общий ПК. Несколько телефонов, работа офлайн.</span>
+            <span class="card-meta">15–20 минут · новичок</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card" href="bridge-relay/">
+          <span class="badge badge--violet">3</span>
+          <span class="card-body">
+            <span class="card-kicker">Через интернет</span>
+            <strong>Relay: телефон вне офиса</strong>
+            <span class="card-text">МОСТ и телефон в разных сетях. Только исходящий HTTPS, E2E-шифрование.</span>
+            <span class="card-meta">15–20 минут · новичок</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card" href="bridge-1c-server/">
+          <span class="badge badge--amber">4</span>
+          <span class="card-body">
+            <span class="card-kicker">1С на сервере</span>
+            <strong>1С на сервере: папки или HTTP</strong>
+            <span class="card-text">Когда 1С и МОСТ на разных компьютерах. Общая папка, права, проверка обмена.</span>
+            <span class="card-meta">20 минут · 1С-специалист</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card" href="token-chz/">
+          <span class="badge badge--rose">5</span>
+          <span class="card-body">
+            <span class="card-kicker">Статусы ЧЗ</span>
+            <strong>Токен Честного ЗНАКа</strong>
+            <span class="card-text">Скрипт PowerShell или расширение браузера. Около 10 часов, только чтение.</span>
+            <span class="card-meta">10 минут · новичок</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="note-title">
+      <h2 id="note-title">Если не знаете, что выбрать</h2>
+      <p>Начните с Bluetooth-сканера, если нужно просто вводить коды в 1С. Если нужны задания и результаты — откройте МОСТ. Если телефон уезжает с кладовщиком — relay. Токен нужен только для статусов Честного ЗНАКа; без него сканирование и сверка работают.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>ZnakScan · инструкции · 2026</span>
+      <span class="footer-links">
+        <a href="https://github.com/ghsns/znakscan-bridge">МОСТ на GitHub</a>
+        <a href="https://github.com/ghsns/znakscan-cz-token">Токен на GitHub</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

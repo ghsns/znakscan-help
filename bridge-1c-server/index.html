@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Инструкция: 1С на сервере или другом ПК, а МОСТ — на Windows-ПК. Как выбрать общую папку In/Out или HTTP на том же компьютере, настроить доступ и проверить обмен.">
+  <meta name="theme-color" content="#1F7A4D">
+  <title>1С на сервере: папки In/Out или HTTP — инструкция ZnakScan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7A4D'/%3E%3Cpath d='M9 17l4 4 10-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к инструкции</a>
+
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <small>ZnakScan · инструкция</small>
+          <span>1С на сервере</span>
+        </span>
+      </div>
+      <button class="btn btn-ghost print-hide" type="button" data-print>Печать / PDF</button>
+    </div>
+
+    <div class="hero-body">
+      <p class="eyebrow">Вариант 3 · 1С отдельно от МОСТа</p>
+      <h1>1С на сервере: папки или HTTP</h1>
+      <p class="lede">Если 1С стоит не на том же компьютере, где установлен МОСТ, используется общая папка. HTTP подходит только для 1С на том же компьютере. Ниже — как выбрать способ, открыть доступ и проверить обмен.</p>
+
+      <div class="meta" aria-label="Параметры инструкции">
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          15–20 минут
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="12" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 15.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Windows 10/11
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16M6.5 19.5V8l5.5-3.5L17.5 8v11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 19.5v-5h5v5" stroke="currentColor" stroke-width="1.8"/></svg>
+          1С + МОСТ
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Папки или HTTP
+        </span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#choose">
+          Выбрать способ
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn-ghost" type="button" data-print>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Печать / сохранить в PDF
+        </button>
+      </div>
+
+      <div class="promise">
+        <span class="promise-icon" aria-hidden="true">✓</span>
+        <p>Папки работают и на одном компьютере, и через сеть. HTTP удобнее в настройке, но только на том же компьютере. Сначала выберите способ — потом настраивайте.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main">
+      <details class="toc-mobile" id="toc-mobile">
+        <summary>Оглавление</summary>
+        <ol class="toc-list">
+          <li><a href="#what-you-need"><span class="num">01</span>Что понадобится</a></li>
+          <li><a href="#how-it-works"><span class="num">02</span>Два способа</a></li>
+          <li><a href="#choose"><span class="num">03</span>Какой способ выбрать</a></li>
+          <li><a href="#step-1"><span class="num">04</span>Шаг 1. Где 1С и МОСТ</a></li>
+          <li><a href="#step-2"><span class="num">05</span>Шаг 2. Общая папка (если 1С на другом ПК)</a></li>
+          <li><a href="#step-3"><span class="num">06</span>Шаг 3. Папки в МОСТе</a></li>
+          <li><a href="#step-4"><span class="num">07</span>Шаг 4. Что должна делать 1С</a></li>
+          <li><a href="#step-5"><span class="num">08</span>Шаг 5. Проверьте цикл</a></li>
+          <li><a href="#step-6"><span class="num">09</span>Шаг 6. Права и блокировки</a></li>
+          <li><a href="#troubleshooting"><span class="num">10</span>Если не работает</a></li>
+          <li><a href="#limits"><span class="num">11</span>Ограничения</a></li>
+          <li><a href="#checklist"><span class="num">12</span>Чек-лист и ссылки</a></li>
+        </ol>
+      </details>
+
+      <!-- ================================================================ -->
+      <section class="section" id="what-you-need">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Подготовка</span>
+            <h2>Что понадобится</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Набор зависит от способа, но основа одна: 1С, МОСТ и место, где они встречаются.</p>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 19.5V8l5.5-3.5L17.5 8v11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 19.5v-5h5v5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>1С:Предприятие</b><span>На сервере или другом ПК. Важно, чтобы 1С могла записывать файлы или отправлять HTTP-запросы.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="12" rx="1.6" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>МОСТ на Windows-ПК</b><span><code>ZnakScanBridge.exe</code> на компьютере, который видит папки обмена и телефоны.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a1 1 0 01-1 1h-15a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7.5V5.5h5l1.5 2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div><b>Общая папка</b><span>Нужна только если 1С на другом компьютере. Для папок: <code>\\server\share\znakscan</code> с подпапками <code>In</code>, <code>Out</code>, <code>Processed</code>.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 11l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><b>Права на папку</b><span>Для общей папки — «Изменить» для учётной записи 1С и для учётной записи, под которой работает МОСТ.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Телефон с ZnakScan</b><span>Приложение установлено и подключено к МОСТу.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>15–20 минут</b><span>И тестовое задание из двух кодов, чтобы проверить цикл без риска для рабочей базы.</span></div>
+          </li>
+        </ul>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Сначала — схема</span>
+            <p>Не начинайте с настройки. Сначала ответьте на один вопрос: 1С и МОСТ работают на одном компьютере или на разных? От этого зависит всё остальное.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не на рабочей базе</span>
+            <p>Настройка не меняет документы, но ошибка в папке или имени файла может запутать. Для первой проверки используйте тестовый документ или копию базы.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Схема</span>
+            <h2>Два способа — A и B</h2>
+          </div>
+        </div>
+
+        <p>У 1С есть два способа передать работу МОСТу. Оба используют один и тот же МОСТ и те же телефоны; разница только в том, как 1С передаёт задание.</p>
+
+        <div class="channel-grid">
+          <div class="channel channel--a">
+            <div class="channel-head">
+              <span class="channel-tag">A · папки</span>
+              <span class="loopback">работает по сети</span>
+            </div>
+            <h3>Общие папки In/Out</h3>
+            <p>1С пишет файл задания в <code>In</code>, а результат читает из <code>Out</code>. МОСТ работает с теми же папками — на этом же ПК или по сети.</p>
+            <ul>
+              <li>Работает и на одном ПК, и по сети.</li>
+              <li>Задание может содержать список кодов, количество и ячейки.</li>
+              <li>Нужны права на папку у 1С и у МОСТа.</li>
+            </ul>
+            <span class="channel-foot">Универсальный способ</span>
+          </div>
+
+          <div class="channel channel--b">
+            <div class="channel-head">
+              <span class="channel-tag">B · HTTP</span>
+              <span class="loopback">только тот же ПК</span>
+            </div>
+            <h3>HTTP-очередь МОСТа</h3>
+            <p>1С отправляет запрос на <code>127.0.0.1:8737</code> с ключом <code>X-Scan-Key</code> и забирает результат.</p>
+            <ul>
+              <li>Только если 1С и МОСТ на одном компьютере.</li>
+              <li>Создаёт задание-сбор (<code>collect</code>), а не задание со списком кодов.</li>
+              <li>Доступ к папке обмена не нужен.</li>
+            </ul>
+            <span class="channel-foot">Удобно, но локально</span>
+          </div>
+        </div>
+
+        <p class="flow-label">A · Папки: задание и результат</p>
+        <div class="flow" role="img" aria-label="Схема A: 1С пишет задание в In, МОСТ передаёт телефону, результат возвращается в Out">
+          <div class="flow-card">
+            <span class="flow-kicker">1 · 1С</span>
+            <b>Пишет задание</b>
+            <span><code>task_...csv</code> в <code>In</code></span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>файл</span></div>
+          <div class="flow-card highlight">
+            <span class="flow-kicker">2 · In</span>
+            <b>Задание ждёт</b>
+            <span>Одно задание — один телефон</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>МОСТ</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">3 · Телефон</span>
+            <b>Сканирует</b>
+            <span>Оператор работает в приложении</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>результат</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">4 · Out</span>
+            <b>1С читает</b>
+            <span><code>result_...csv</code></span>
+          </div>
+        </div>
+
+        <p class="flow-label">B · HTTP: только на том же ПК</p>
+        <div class="flow" role="img" aria-label="Схема B: 1С создаёт задание-сбор через HTTP на 127.0.0.1, телефон сканирует, 1С забирает результат">
+          <div class="flow-card">
+            <span class="flow-kicker">1 · 1С</span>
+            <b>POST /scan/task</b>
+            <span><code>127.0.0.1:8737</code></span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>HTTP</span></div>
+          <div class="flow-card highlight">
+            <span class="flow-kicker">2 · МОСТ</span>
+            <b>Очередь сбора</b>
+            <span>Задание-сбор <code>collect</code></span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>телефон</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">3 · Телефон</span>
+            <b>Сканирует</b>
+            <span>Свободный сбор кодов</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>GET</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">4 · 1С</span>
+            <b>GET /scan/task</b>
+            <span>Статус и CSV результата</span>
+          </div>
+        </div>
+
+        <ul class="flow-note">
+          <li>Не смешивайте способы</li>
+          <li>Оба сразу не нужны</li>
+          <li>Папки — через сеть</li>
+          <li>HTTP — только на том же ПК</li>
+        </ul>
+
+        <figure class="figure figure--diagram">
+          <div class="figure-scroll">
+            <img src="img/scheme-bridge-1c-server.png" width="1920" height="1080" alt="Схема: 1С на сервере или терминале, МОСТ рядом, два способа — папки In/Out и HTTP; телефон получает задание и возвращает результат" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Схему можно прокрутить в сторону.</p>
+          <figcaption>Схема: A — папки <code>In</code>/<code>Out</code>, B — HTTP к МОСТу. B показан рядом с 1С, потому что работает только на том же ПК. Для 1С на другом сервере остаётся A.</figcaption>
+        </figure>
+
+        <h3>Что лежит в папках</h3>
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Папка</th>
+                <th>Кто пишет</th>
+                <th>Кто читает</th>
+                <th>Что внутри</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>In</code></td>
+                <td>1С или вы вручную</td>
+                <td>МОСТ</td>
+                <td><code>task_...csv</code>, <code>accept_...csv</code>, <code>ship_...csv</code> — задания</td>
+              </tr>
+              <tr>
+                <td><code>Out</code></td>
+                <td>МОСТ</td>
+                <td>1С или вы вручную</td>
+                <td><code>result_...csv</code> — результаты проверки и сбора</td>
+              </tr>
+              <tr>
+                <td><code>Processed</code></td>
+                <td>МОСТ</td>
+                <td>Никто, это архив</td>
+                <td>Задания после обработки. Повторно не выдаются.</td>
+              </tr>
+              <tr>
+                <td><code>In\rejected</code></td>
+                <td>МОСТ</td>
+                <td>1С-специалист или вы</td>
+                <td>Файлы, которые не удалось разобрать. Причина — в журнале МОСТа.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">A или B, не одновременно</span>
+            <p>Выберите один способ. Если 1С и пишет файлы, и вызывает HTTP, задания будут приходить двумя путями, а результаты — расходиться по двум местам. Для первой настройки это лишняя путаница.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Почему HTTP работает только на этом же компьютере</span>
+            <p>МОСТ принимает HTTP-запросы только с того компьютера, где он запущен. Это защита: с другого ПК или сервера он не ответит. Если 1С на другом компьютере — используйте общую папку.</p>
+          </div>
+        </div>
+        <p class="note-small">Техническая деталь: адрес <code>127.0.0.1</code> означает «этот компьютер». С другого компьютера МОСТ отвечает отказом <code>403 loopback_only</code>.</p>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="choose">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Решение</span>
+            <h2>Какой способ выбрать</h2>
+          </div>
+        </div>
+
+        <p>Найдите свою ситуацию в таблице. Если сомневаетесь, выбирайте папки: они работают и на одном компьютере, и по сети.</p>
+
+        <div class="table-wrap decision">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Где 1С</th>
+                <th>Где МОСТ</th>
+                <th>Что использовать</th>
+                <th>Почему</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>На том же компьютере</td>
+                <td>На том же компьютере</td>
+                <td>Папки или HTTP</td>
+                <td>Оба способа работают. HTTP — только на этом компьютере.</td>
+              </tr>
+              <tr>
+                <td>На другом компьютере или сервере</td>
+                <td>На вашем ПК</td>
+                <td><b>Только папки</b></td>
+                <td>С другого компьютера HTTP не работает.</td>
+              </tr>
+              <tr>
+                <td>Любой</td>
+                <td>Любой</td>
+                <td><b>Папки</b>, если нужен список кодов</td>
+                <td>HTTP создаёт только задание-сбор без списка.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <div class="choice-grid">
+          <div class="choice">
+            <b>1С и МОСТ на одном компьютере</b>
+            <span>Можно HTTP или папки. Если на сервере работает несколько пользователей, надёжнее папки.</span>
+            <span class="choice-answer">HTTP или папки</span>
+          </div>
+          <div class="choice">
+            <b>1С на другом компьютере или сервере</b>
+            <span>Нужна общая папка. HTTP работает только на компьютере с МОСТом.</span>
+            <span class="choice-answer">Только папки</span>
+          </div>
+          <div class="choice">
+            <b>Нужны приёмка, отгрузка, инвентаризация по списку</b>
+            <span>1С знает ожидаемые коды и количество. Это файловое задание.</span>
+            <span class="choice-answer">Папки</span>
+          </div>
+          <div class="choice">
+            <b>Нужно собрать произвольные коды</b>
+            <span>Оператор сканирует то, что перед ним. Это HTTP на том же ПК или файл <code>collect_*.json</code>.</span>
+            <span class="choice-answer">HTTP или файл сбора</span>
+          </div>
+        </div>
+
+        <div class="callout callout--danger">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Главное заблуждение</span>
+            <p>«1С на сервере — значит, телефон получит задание сам». Нет. Телефон получает задание только от запущенного МОСТа. Сервер 1С — это источник задания, а не замена МОСТу. Если МОСТ не запущен или не видит папку, задание останется в <code>In</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-1">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <span class="kicker">Шаг 1</span>
+            <h2>Определите, где 1С и МОСТ</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Сначала определите, где работает 1С, а где МОСТ. От этого зависит, можно ли использовать HTTP.</p>
+        </div>
+
+        <h3>Две ситуации</h3>
+        <ol>
+          <li><b>1С и МОСТ на одном компьютере.</b> Можно HTTP или папки. Если на терминальном сервере работает несколько пользователей, надёжнее папки.</li>
+          <li><b>1С на другом компьютере или сервере, МОСТ на вашем ПК.</b> HTTP не подойдёт. Нужна общая папка, которую видят оба компьютера.</li>
+        </ol>
+
+        <p>Терминальный сервер — это компьютер, на котором вы работаете через удалённый рабочий стол (RDP). Он не отдельный случай. Если 1С и МОСТ на нём — это ситуация 1. Если МОСТ на другом ПК — ситуация 2.</p>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Как быстро проверить</span>
+            <p>Посмотрите на окна 1С и МОСТа. Если оба открыты на одном компьютере — это ситуация 1. Если 1С открыта на сервере через удалённый рабочий стол, а МОСТ — на вашем ПК, это ситуация 2.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не угадывайте с HTTP</span>
+            <p>Не указывайте в 1С адрес <code>127.0.0.1</code>, если МОСТ на другом компьютере. Этот адрес всегда означает «тот компьютер, где сейчас работает программа». С другого компьютера МОСТ не ответит.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Проверьте себя</div>
+          <ul>
+            <li>Вы знаете, на каком компьютере открыта 1С.</li>
+            <li>Вы знаете, на каком компьютере запущен МОСТ.</li>
+            <li>Если это разные компьютеры — выбрана общая папка, а не HTTP.</li>
+            <li><b>1С и МОСТ на одном ПК:</b> шаг 1 → шаг 3 → шаг 4 → шаг 5 → шаг 6. Шаг 2 пропускается.</li>
+            <li><b>1С на другом ПК/сервере:</b> шаг 1 → шаг 2 → шаг 3 → шаг 4 → шаг 5 → шаг 6.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-2">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <span class="kicker">Шаг 2</span>
+            <h2>Создайте общую папку (только если 1С на другом компьютере)</h2>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Можно пропустить</span>
+            <p><b>Пропустите этот шаг, если 1С и МОСТ на одном компьютере.</b> Общая папка нужна только когда 1С и МОСТ на разных компьютерах. Если они на одном ПК — переходите сразу к <a href="#step-3">шагу 3</a>.</p>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Для папок нужна одна общая папка, которую видят и 1С, и МОСТ. Удобнее всего — на файловом сервере: <code>\\server\share\znakscan</code>.</p>
+        </div>
+
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-title">\\server\share\znakscan\</span>
+            <span class="sample-tag">пример</span>
+          </div>
+          <pre><code>znakscan\
+  In\          ← 1С пишет задания, МОСТ читает
+  Out\         ← МОСТ пишет результаты, 1С читает
+  Processed\   ← архив обработанных заданий</code></pre>
+        </div>
+
+        <ol>
+          <li>Создайте на файловом сервере папку <code>znakscan</code> и три подпапки: <code>In</code>, <code>Out</code>, <code>Processed</code>.</li>
+          <li>Откройте свойства папки → <b>«Доступ»</b> → «Общий доступ» и дайте доступ учётным записям 1С и МОСТа с правом <b>«Изменить»</b>.</li>
+          <li>На вкладке <b>«Безопасность»</b> дайте те же права. Это права Windows на папку; одной вкладки «Доступ» недостаточно, потому что действует более строгое из двух правил.</li>
+          <li>Проверьте путь с сервера 1С: откройте <code>\\server\share\znakscan\In</code> в Проводнике под учётной записью 1С.</li>
+        </ol>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-02-explorer-share.png" width="1200" height="760" alt="Проводник: общая папка znakscan с подпапками In, Out, Processed" decoding="async">
+          <figcaption>Проводник: общая папка с тремя подпапками. На картинке — локальный пример <code>C:\ZnakScan\znakscan</code>. На сервере путь будет <code>\\server\share\znakscan</code>. Левая панель Проводника скрыта: на ней личные папки пользователя.</figcaption>
+        </figure>
+
+        <h3>Кому какие права</h3>
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Папка</th>
+                <th>Учетная запись 1С</th>
+                <th>Учетная запись МОСТа</th>
+                <th>Зачем</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>In</code></td>
+                <td>Создание, чтение</td>
+                <td>Чтение, изменение, удаление</td>
+                <td>1С кладёт задание; МОСТ забирает его и убирает в <code>Processed</code>.</td>
+              </tr>
+              <tr>
+                <td><code>Out</code></td>
+                <td>Чтение, удаление</td>
+                <td>Создание, изменение</td>
+                <td>МОСТ пишет результат; 1С читает и, если нужно, удаляет после импорта.</td>
+              </tr>
+              <tr>
+                <td><code>Processed</code></td>
+                <td>Чтение (по желанию)</td>
+                <td>Создание, изменение</td>
+                <td>Архив. МОСТ перемещает сюда задание после результата.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-03-explorer-in.png" width="1200" height="760" alt="Проводник: папка In с файлом задания task_priemka_01.csv" decoding="async">
+          <figcaption>Проводник: <code>In</code> с файлом <code>task_priemka_01.csv</code>. Файл лежит в корне папки, а не в подпапке. Зелёным обведён файл. На картинке — локальный пример; на сервере путь будет <code>\\server\share\znakscan\In</code>.</figcaption>
+        </figure>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-04-explorer-out.png" width="1200" height="760" alt="Проводник: папка Out с файлом результата result_task_priemka_01.csv" decoding="async">
+          <figcaption>Проводник: <code>Out</code> с файлом <code>result_task_priemka_01.csv</code>. Имя результата начинается с <code>result_</code>. Зелёным обведён файл. На картинке — локальный пример; на сервере путь будет <code>\\server\share\znakscan\Out</code>.</figcaption>
+        </figure>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Буква диска — не путь для 1С</span>
+            <p>Диск <code>Z:</code>, подключённый на вашем компьютере, может быть не виден 1С — особенно если она работает как служба или под другим пользователем. Указывайте сетевой путь: <code>\\server\share\...</code>, а не <code>Z:\...</code>.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не OneDrive и не «Рабочий стол»</span>
+            <p>OneDrive может хранить файл только в облаке, а на диске оставлять заглушку. Для 1С такой файл будет пустым или занятым. Личная папка пользователя тоже не подходит: у 1С может не быть к ней доступа. Нужна обычная сетевая папка.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Папка <code>\\server\share\znakscan</code> существует.</li>
+            <li>Внутри — <code>In</code>, <code>Out</code>, <code>Processed</code>.</li>
+            <li>Учетная запись 1С и учётная запись МОСТа могут создать, переименовать и удалить тестовый файл.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-3">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <span class="kicker">Шаг 3</span>
+            <h2>Укажите папки в МОСТе</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>В окне МОСТа откройте <b>«Настройки»</b> → раздел <b>«Папки»</b>. Там три поля: <code>In</code>, <code>Out</code>, <code>Processed</code>.</p>
+        </div>
+
+        <div class="choice-grid">
+          <div class="choice">
+            <b>Если 1С и МОСТ на одном ПК</b>
+            <span>Укажите локальные папки, например: <code>C:\ZnakScan\znakscan\In</code> и <code>C:\ZnakScan\znakscan\Out</code>. Для <code>Processed</code> — <code>C:\ZnakScan\znakscan\Processed</code>.</span>
+          </div>
+          <div class="choice">
+            <b>Если 1С на другом ПК или сервере</b>
+            <span>Укажите сетевой путь, например: <code>\\server\share\znakscan\In</code> и <code>\\server\share\znakscan\Out</code>. Для <code>Processed</code> — <code>\\server\share\znakscan\Processed</code>.</span>
+          </div>
+        </div>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-01-bridge-folders.png" width="1110" height="275" alt="Окно МОСТ, вкладка Настройки, раздел Папки: In, Out и Processed с путями C:\ZnakScan\znakscan" decoding="async">
+          <figcaption>ПК: «Настройки» → «Папки». Зелёным обведены три пути. На картинке — локальный пример <code>C:\ZnakScan\znakscan</code>; на сервере здесь будут <code>\\server\share\znakscan\In</code> и т. д.</figcaption>
+        </figure>
+
+        <ol>
+          <li>В <code>In</code> укажите папку заданий.</li>
+          <li>В <code>Out</code> укажите папку результатов, в <code>Processed</code> — архив.</li>
+          <li>Сохраните настройки и перезапустите МОСТ, если он не подхватил пути сразу.</li>
+        </ol>
+
+        <p>Пути можно вводить вручную или выбирать кнопкой обзора. Если папки ещё нет, МОСТ попробует её создать; в общей папке это может не сработать без прав, поэтому папки лучше создать заранее.</p>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">«Папка данных» — это другое</span>
+            <p>Рядом в настройках есть «Папка данных»: там лежат <code>config.json</code>, <code>state.json</code> и <code>logs</code>. 1С не нужен доступ к этой папке. Не указывайте её вместо <code>In</code>/<code>Out</code>.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Одна и та же папка</span>
+            <p>Сетевая папка — это та же папка на диске, только открытая по сети. Например, на сервере есть <code>C:\ZnakScan\znakscan</code>. Если она открыта в сеть как <code>\\server\share\znakscan</code>, то <code>C:\ZnakScan\znakscan\In</code> на сервере и <code>\\server\share\znakscan\In</code> на другом компьютере — одна и та же папка.</p>
+            <p>А <code>C:\ZnakScan\znakscan\In</code> на вашем ПК — другая папка, даже если название совпадает. Поэтому 1С и МОСТ должны смотреть на один и тот же путь: либо оба на сервере, либо оба через сетевой путь.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>В «Настройках» МОСТа видны три пути: <code>In</code>, <code>Out</code>, <code>Processed</code>.</li>
+            <li>МОСТ запущен и не пишет ошибку доступа к папке.</li>
+            <li>Файл, положенный в <code>In</code> вручную, появляется в «Очереди».</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-4">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <span class="kicker">Шаг 4</span>
+            <h2>Что должна делать 1С</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>1С должна передать МОСТу задание и забрать результат. Это может быть внешняя обработка, расширение или задание по расписанию. Ниже — что именно она должна делать.</p>
+        </div>
+
+        <div class="bridge-card">
+          <h3>Коротко</h3>
+          <ul>
+            <li>1С пишет файл задания в <code>In</code> и читает <code>result_*.csv</code> из <code>Out</code>.</li>
+            <li>Файл задания: <code>task_*.csv</code>, <code>accept_*.csv</code> или <code>ship_*.csv</code>. Минимум — колонка <code>code</code> и коды.</li>
+            <li>Результат: <code>result_*.csv</code> с шапкой <code># task</code>. Если в задании был документ, добавляется <code># doc</code>.</li>
+            <li>HTTP — только если 1С и МОСТ на одном ПК: адрес <code>127.0.0.1</code>, ключ <code>X-Scan-Key</code>. С другого ПК не работает.</li>
+          </ul>
+        </div>
+
+        <div class="substep">
+          <h3>A. Папки: задание и результат</h3>
+          <p>1С должна записывать файл задания в <code>In</code> и читать готовые файлы из <code>Out</code>. Это может быть внешняя обработка, расширение или задание по расписанию. Путь к папке лучше хранить в настройке, а не в коде.</p>
+
+          <h3>Имя и формат задания</h3>
+          <ul>
+            <li>Имя начинается с <code>task_</code>, <code>accept_</code> или <code>ship_</code>. Есть и другие префиксы: <code>invent_</code>, <code>returns_</code>, <code>collect</code>.</li>
+            <li>Расширение — <code>.csv</code> или <code>.json</code>. Файл <code>задание.csv</code> будет проигнорирован.</li>
+            <li>Кодировка — UTF-8. Служебная метка в начале файла не мешает.</li>
+            <li>Обязателен столбец <code>code</code>. Столбцы <code>name</code>, <code>qty</code>, <code>cell</code> — по желанию.</li>
+          </ul>
+
+          <div class="sample">
+            <div class="sample-head">
+              <span class="sample-title">In\task_priemka_01.csv</span>
+              <span class="sample-tag">демо</span>
+            </div>
+            <pre><code>code;name;qty;cell
+010460000000001721S00;Демо-товар А;1;A-01
+010460000000002421S00;Демо-товар Б;1;B-07</code></pre>
+          </div>
+
+          <p><b>Сначала сохраните файл целиком, потом переименуйте.</b> Если 1С создаёт файл сразу в <code>In</code>, МОСТ может увидеть его недописанным. Поэтому сохраните во временное имя, а затем переименуйте в <code>.csv</code>:</p>
+
+          <div class="sample">
+            <div class="sample-head">
+              <span class="sample-title">1С · схема записи</span>
+              <span class="sample-tag">фрагмент</span>
+            </div>
+            <pre><code>Имя = "task_" + НомерДокумента + ".csv";
+Временный = Обмен + "In\" + Имя + ".tmp";
+Текст.Записать(Временный, КодировкаТекста.UTF8);
+ПереместитьФайл(Временный, Обмен + "In\" + Имя);</code></pre>
+          </div>
+
+          <p>Результат 1С ищет по маске <code>result_*.csv</code> в <code>Out</code>. Фиксированное имя <code>result.csv</code> не подходит: берите самый свежий файл с префиксом <code>result_</code>.</p>
+
+          <div class="sample">
+            <div class="sample-head">
+              <span class="sample-title">Out\result_task_priemka_01.csv</span>
+              <span class="sample-tag">демо</span>
+            </div>
+            <pre><code># task;task_priemka_01.csv
+# required;2
+# scanned;1
+# matched;1
+# missing;1
+code;name;required;found;status
+0104…S001;Демо-товар А;1;0;не найден
+0104…S002;Демо-товар Б;1;1;OK</code></pre>
+          </div>
+
+          <p><code>required</code> — сколько нужно, <code>found</code> — сколько нашли, <code>status</code> — «OK», «не найден» или «лишний». Полные коды в примере сокращены.</p>
+          <p><code># task</code> — имя файла задания. <code># doc</code> — документ 1С; он появляется, если задание связано с документом.</p>
+
+          <div class="callout callout--warn">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <div>
+              <span class="callout-label">Не держите файл открытым</span>
+              <p>Excel создаёт рядом временный <code>~$...</code> и блокирует файл. Закройте Excel до того, как положить задание в <code>In</code>. Если файл не подхватился, проверьте <code>In\rejected</code> и журнал МОСТа.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="substep">
+          <h3>B. HTTP: только на том же ПК</h3>
+          <p>Этот подраздел — только если 1С и МОСТ на одном компьютере. Если 1С на сервере, а МОСТ на другом ПК, пропустите его: <code>127.0.0.1</code> — это адрес компьютера, на котором работает 1С, а не компьютера с МОСТом.</p>
+
+          <p>Обычно рядом с <code>ZnakScanBridge.exe</code> лежит файл <code>1c_scan_settings.txt</code>. В нём две нужные строки: адрес и ключ.</p>
+
+          <div class="sample">
+            <div class="sample-head">
+              <span class="sample-title">1c_scan_settings.txt</span>
+              <span class="sample-tag">пример</span>
+            </div>
+            <pre><code>http://127.0.0.1:8737
+&lt;ключ X-Scan-Key&gt;
+500
+42</code></pre>
+          </div>
+
+          <p>Ключ также виден в окне МОСТа: <b>«Настройки» → «1С: очередь сканов» → «Копировать ключ»</b>. Это отдельный ключ. Он не заменяет ключ телефона.</p>
+
+          <p><b>Создать задание-сбор:</b></p>
+          <div class="sample">
+            <div class="sample-head">
+              <span class="sample-title">POST /scan/task</span>
+              <span class="sample-tag">HTTP</span>
+            </div>
+            <pre><code>POST http://127.0.0.1:8737/scan/task
+X-Scan-Key: &lt;ключ&gt;
+Content-Type: application/json
+
+{"type":"collect","request_id":"УПД-123","title":"Приёмка 02.12"}</code></pre>
+          </div>
+
+          <p><b>Забрать результат:</b> <code>GET /scan/task?request_id=УПД-123</code> с тем же заголовком. Ответ содержит <code>status</code> и, когда результат готов, CSV в <code>result.content</code>. После сохранения результата 1С вызывает <code>DELETE /scan/task?request_id=...</code>.</p>
+
+          <p>В 1С это делается через <code>HTTPСоединение</code>. Заголовок <code>X-Scan-Key</code> добавляется в <code>HTTPЗапрос</code>; адрес и ключ читаются из <code>1c_scan_settings.txt</code>, а не записаны в код.</p>
+
+          <div class="table-wrap">
+            <table class="simple">
+              <thead>
+                <tr>
+                  <th>Ответ</th>
+                  <th>Что значит</th>
+                  <th>Что делать</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>401 unauthorized</code></td>
+                  <td>Нет или неверный <code>X-Scan-Key</code></td>
+                  <td>Скопировать ключ из «1С: очередь сканов» или из файла настроек.</td>
+                </tr>
+                <tr>
+                  <td><code>403 loopback_only</code></td>
+                  <td>Запрос пришёл не с этого ПК</td>
+                  <td>HTTP не подходит. Переходите на папки.</td>
+                </tr>
+                <tr>
+                  <td><code>409 request_active</code></td>
+                  <td>Сбор с таким <code>request_id</code> уже идёт</td>
+                  <td>Использовать существующий <code>package_id</code> или другое имя.</td>
+                </tr>
+                <tr>
+                  <td><code>413 payload_too_large</code></td>
+                  <td>Тело больше 64 КБ</td>
+                  <td>Уменьшить запрос; для больших списков — папки.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+          <div class="callout callout--danger">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <div>
+              <span class="callout-label">Не копируйте файл настроек на сервер 1С</span>
+              <p>Внутри записан <code>127.0.0.1</code>. На сервере 1С этот адрес означает сам сервер, а не компьютер с МОСТом. Чтение файла по сетевому пути не делает HTTP рабочим: адрес всё равно указывает на компьютер, где выполняется 1С.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--warn">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <div>
+              <span class="callout-label">HTTP — не замена папкам</span>
+              <p><code>POST /scan/task</code> создаёт только задание-сбор <code>collect</code>: оператор сканирует произвольные коды. Приёмка, отгрузка и инвентаризация со списком ожидаемых кодов — это файловое задание в <code>In</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Готовая обработка</span>
+            <p>Готовая внешняя обработка или расширение с примерами работы — отдельно. Ссылка появится, когда будет готова.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>1С умеет положить задание в <code>In</code> или отправить <code>POST /scan/task</code>.</li>
+            <li>1С умеет прочитать результат: <code>result_*.csv</code> из <code>Out</code> или ответ <code>GET /scan/task</code>.</li>
+            <li>Путь и ключ берутся из настроек, а не записаны в код.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-5">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div>
+            <span class="kicker">Шаг 5</span>
+            <h2>Проверьте цикл</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Проверяйте по одному шагу, а не «в целом». Так сразу видно, где обрыв: в 1С, в папке, в МОСТе или на телефоне.</p>
+        </div>
+
+        <ol>
+          <li><b>Задание появилось.</b> Положите <code>task_priemka_01.csv</code> в <code>In</code> под учётной записью 1С. В «Очереди» МОСТа должно появиться задание.</li>
+          <li><b>Телефон взял.</b> На телефоне в «Связь с ПК» нажмите <b>«Взять»</b>. Задание закрепится за этим телефоном.</li>
+          <li><b>Результат вернулся.</b> Отсканируйте коды и завершите проверку. На телефоне появится «Результат отправлен на ПК».</li>
+          <li><b>Файлы разложились.</b> В <code>Out</code> появился <code>result_task_priemka_01.csv</code>, а задание ушло в <code>Processed</code>.</li>
+          <li><b>1С прочитала.</b> Обработка или задание по расписанию забрало результат и провело документ по своим правилам.</li>
+          <li><b>Повтор не создаёт дубль.</b> Повторный запуск не должен выдавать то же задание второй раз: оно уже в <code>Processed</code>.</li>
+        </ol>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-05-phone-list.png" width="1080" height="2305" alt="Телефон: экран Связь с ПК, пакет task_priemka_01.csv и кнопка Взять" decoding="async">
+          <figcaption>Телефон: пакет <code>task_priemka_01.csv</code> — кнопка <b>«Взять»</b>. Пока задание свободно, его видит любой подключённый телефон.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-06-phone-result.png" width="1080" height="2305" alt="Телефон: результат проверки, найдено 1 из 2, внизу Результат отправлен на ПК" decoding="async">
+          <figcaption>Телефон: результат проверки. Внизу — <b>«Результат отправлен на ПК»</b>. Коды в примере сокращены.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Если 1С забирает результат сразу</span>
+            <p>Файл <code>result_*.csv</code> может исчезнуть из <code>Out</code> почти сразу: 1С прочитала и удалила его по своему расписанию. Это нормально, если результат уже импортирован. Смотрите журнал 1С, а не только Проводник.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Задание прошло путь <code>In</code> → телефон → <code>Out</code> → <code>Processed</code>.</li>
+            <li>1С увидела результат и обработала его.</li>
+            <li>Повторный цикл не выдаёт уже обработанное задание.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-6">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">6</span>
+          <div>
+            <span class="kicker">Шаг 6</span>
+            <h2>Проверьте права и блокировки</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>После путей это вторая по частоте причина: папка видна вам, но не видна учётной записи 1С или МОСТа. Проверять нужно под той учеткой, от которой работает программа, а не под своей.</p>
+        </div>
+
+        <ul class="perm-list">
+          <li><b>Учетная запись 1С.</b> Откройте <code>\\server\share\znakscan\In</code>, создайте файл, переименуйте его и удалите. Если не получается — прав нет, даже если папка открывается на чтение.</li>
+          <li><b>Учетная запись МОСТа.</b> То же самое для <code>In</code>, <code>Out</code> и <code>Processed</code>. МОСТ должен уметь перемещать файл, а не только читать.</li>
+          <li><b>Служба 1С.</b> Если 1С работает как служба (без открытого окна программы), права нужны учётной записи службы (например, <code>USR1CV8</code>), а не вашей. Проверьте это у администратора.</li>
+          <li><b>Сеанс удалённого рабочего стола (RDP).</b> Если вы работаете на сервере через удалённый рабочий стол, сетевой диск и сохранённые учётные данные видны только в вашем сеансе. Служба 1С или другой пользователь их не увидят.</li>
+        </ul>
+
+        <h3>Что может держать файл</h3>
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Симптом</th>
+                <th>Вероятная причина</th>
+                <th>Проверка</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Файл есть, МОСТ его не видит</td>
+                <td>Открыт в Excel; рядом <code>~$...</code></td>
+                <td>Закрыть Excel, убрать временный файл.</td>
+              </tr>
+              <tr>
+                <td>Файл то появляется, то нет</td>
+                <td>OneDrive «файлы по запросу», антивирус или резервное копирование</td>
+                <td>Проверить значок синхронизации; исключить папку обмена в антивирусе по согласованию с администратором.</td>
+              </tr>
+              <tr>
+                <td>Задание попало в <code>In\rejected</code></td>
+                <td>Неверный префикс, расширение, кодировка или структура</td>
+                <td>Открыть журнал МОСТа и файл; исправить имя/формат.</td>
+              </tr>
+              <tr>
+                <td>МОСТ пишет «нет доступа»</td>
+                <td>Права Windows, недоступная общая папка, другой пользователь</td>
+                <td>Проверить доступ под учётной записью МОСТа; посмотреть журнал.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <div class="callout callout--danger">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не открывайте папку всем подряд</span>
+            <p>Не давайте право «Полный доступ» группе «Все» (Everyone). Доступ нужен только учётной записи 1С и учётной записи, под которой запущен МОСТ. Прав «Изменить» достаточно.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>1С и МОСТ работают с папкой под своими учётными записями.</li>
+            <li>Файлы не открыты в Excel и не удерживаются синхронизацией.</li>
+            <li>В <code>In\rejected</code> нет свежих файлов без объяснения.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="troubleshooting">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Разбор проблем</span>
+            <h2>Если не работает</h2>
+          </div>
+        </div>
+
+        <p>Сначала проверьте три вещи: МОСТ запущен, папка доступна, 1С смотрит в ту же папку. В большинстве случаев этого достаточно.</p>
+
+        <div class="faq">
+          <details>
+            <summary>1С не видит сетевую папку</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> В 1С путь <code>\\server\share\znakscan\In</code> не открывается, обработка пишет «файл не найден» или «нет доступа».</p>
+              <p><b>Причина.</b> Учётная запись 1С не имеет прав на общую папку, не видит сервер по имени, или путь доступен только на вашем компьютере через диск <code>Z:</code>.</p>
+              <p><b>Что сделать.</b> Проверьте путь под учётной записью 1С: <code>\\server\share\znakscan\In</code>. Если Проводник просит учётные данные — служба 1С их не введёт. Дайте права учётной записи службы или группе. Диск <code>Z:</code> замените на сетевой путь. Проверьте, что имя сервера разрешается с компьютера 1С.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Нет прав на запись</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Папка открывается, но файл не создаётся; МОСТ не может переместить задание в <code>Processed</code>.</p>
+              <p><b>Причина.</b> В общем доступе или в правах Windows стоит «Чтение» вместо «Изменение». Для 1С и МОСТа могут быть разные учётные записи.</p>
+              <p><b>Что сделать.</b> Дайте «Изменить» на уровне общей папки и на вкладке «Безопасность». Проверьте создание, переименование и удаление тестового файла под каждой учётной записью. Для перемещения в <code>Processed</code> нужно право удалять исходный файл.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>МОСТ не видит сетевую папку</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> В настройках указан сетевой путь, но МОСТ пишет ошибку доступа или не создаёт файлы.</p>
+              <p><b>Причина.</b> МОСТ запущен под другой учётной записью, общая папка недоступна, имя сервера не разрешается или сетевая папка отключилась.</p>
+              <p><b>Что сделать.</b> Посмотрите журнал МОСТа. Откройте тот же сетевой путь под учётной записью, от которой запущен МОСТ. Проверьте, что общая папка доступна с его компьютера и не требует ввода учётных данных. Если папка на другом ПК — включите общий доступ и сеть «Частная».</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Файл задания не подхватывается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Файл лежит в <code>In</code>, но в «Очереди» пусто.</p>
+              <p><b>Причина.</b> Неверный префикс или расширение, файл в подпапке, открыт в Excel, не та кодировка или структура.</p>
+              <p><b>Что сделать.</b> Назовите файл <code>task_...csv</code> или <code>accept_...csv</code>. Расширение — <code>.csv</code> или <code>.json</code>. Файл — в корне <code>In</code>. Сохраните в UTF-8. Первая строка — <code>code</code> или <code>code;name;qty</code>. Проверьте <code>In\rejected</code> и «Операции» в МОСТе.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>HTTP 401: unauthorized</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> 1С получает <code>401</code> и <code>{"error":"unauthorized"}</code>.</p>
+              <p><b>Причина.</b> Нет заголовка <code>X-Scan-Key</code> или ключ неверный. Иногда берут токен телефона вместо ключа очереди 1С.</p>
+              <p><b>Что сделать.</b> Скопируйте ключ в окне МОСТа: «Настройки» → «1С: очередь сканов» → «Копировать ключ». Или прочитайте вторую строку <code>1c_scan_settings.txt</code>. Убедитесь, что заголовок называется именно <code>X-Scan-Key</code> и не обрезан.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>HTTP 403: запрос не с того компьютера</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Запрос с другого ПК или сервера возвращает <code>403 {"error":"loopback_only"}</code>.</p>
+              <p><b>Причина.</b> МОСТ принимает HTTP-запросы только с того компьютера, где он запущен. Это не настройка брандмауэра и не ошибка ключа.</p>
+              <p><b>Что сделать.</b> Если 1С на другом компьютере — HTTP не подойдёт. Переходите на общую папку <code>In</code>/<code>Out</code>. Если 1С на том же компьютере — проверьте, что в адресе именно <code>127.0.0.1</code>, а не IP другого компьютера.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>HTTP работает только на одном ПК</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> С компьютера с МОСТом запрос проходит, с сервера 1С — нет.</p>
+              <p><b>Причина.</b> Так и должно быть. HTTP у МОСТа принимается только с того компьютера, где он запущен. По локальной сети этот адрес не работает.</p>
+              <p><b>Что сделать.</b> Для 1С на другом компьютере используйте папки. Не открывайте порт 8737 наружу и не пытайтесь пробросить HTTP на другой компьютер: ключ 1С не предназначен для сети. Телефоны ходят на 8737 по локальной сети, а 1С — только с этого же компьютера.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Антивирус, офлайн-файлы, блокировки</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Файл то виден, то нет; МОСТ жалуется на занятость; задание обрабатывается с задержкой.</p>
+              <p><b>Причина.</b> Антивирус сканирует файл при создании, OneDrive держит «файл по запросу», резервное копирование открывает файл, сетевая папка отвечает медленно.</p>
+              <p><b>Что сделать.</b> Закройте Excel. Проверьте значок OneDrive у папки. По согласованию с администратором исключите папку обмена из антивируса. Не храните обмен в синхронизируемой папке. Для больших файлов дайте МОСТу и 1С паузу между записью и чтением.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Несколько пользователей на одном сервере (RDP)</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> У одного пользователя обмен работает, у другого — нет; МОСТ видит не те настройки; файл задания «пропадает».</p>
+              <p><b>Причина.</b> На сервере у каждого пользователя свой сеанс, своя папка <code>%APPDATA%</code> и свой запущенный МОСТ. Поэтому настройки могут не совпадать.</p>
+              <p><b>Что сделать.</b> Для нескольких пользователей используйте папки в общей папке и один выделенный экземпляр МОСТа. Не запускайте несколько МОСТов на одном порту с разными папками. Настройки 1С берите из общей папки, а не из личного профиля.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Результат не возвращается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> На телефоне проверка закончена, но в <code>Out</code> ничего нет.</p>
+              <p><b>Причина.</b> Телефон потерял связь, МОСТ закрыт, задание взял другой телефон или результат ушёл в другой экземпляр МОСТа.</p>
+              <p><b>Что сделать.</b> Посмотрите на телефоне строку «Результат отправлен на ПК». Если её нет — нажмите «Отправить ещё раз на ПК». Проверьте, что телефон подключён с тем же МОСТом, который смотрит в вашу папку. В «Очереди» посмотрите, за каким телефоном закреплено задание.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="limits">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Границы</span>
+            <h2>Ограничения</h2>
+          </div>
+        </div>
+
+        <p>Это не «недостатки», а условия, при которых схема работает предсказуемо.</p>
+
+        <ul>
+          <li><b>МОСТ должен быть запущен.</b> Сервер 1С сам задание телефону не отдаст. Если МОСТ закрыт, файл будет лежать в <code>In</code>, а телефон ничего не получит.</li>
+          <li><b>Для папок папка должна быть доступна.</b> Если файловый сервер или ПК с МОСТом выключен, обмен останавливается. Это не облако с гарантией 24/7.</li>
+          <li><b>HTTP — только на том же компьютере.</b> С другого ПК он не работает. Для 1С на сервере — папки.</li>
+          <li><b>HTTP создаёт только сбор.</b> Задания со списком кодов, количеством и ячейками — это файлы <code>task_*.csv</code>.</li>
+          <li><b>Нет мгновенной синхронизации.</b> МОСТ замечает файл с небольшой задержкой; 1С читает <code>Out</code> по своему расписанию. Для склада это секунды, но не в реальном времени.</li>
+          <li><b>Права и ключи — на вас.</b> Ключ <code>X-Scan-Key</code> хранится в файле открытым текстом; папка обмена должна быть закрыта от посторонних.</li>
+          <li><b>Высокая нагрузка — не сюда.</b> Для тысяч документов в минуту нужна отдельное серверное решение, а не папка и настольный МОСТ.</li>
+        </ul>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Когда лучше перенести МОСТ</span>
+            <p>Если 1С на сервере и вам нужен HTTP, единственный рабочий вариант — запустить МОСТ на том же сервере. Но тогда сервер должен видеть телефоны по локальной сети или через relay. Для склада с телефонами в той же сети это может быть удобнее, чем общая папка.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="checklist">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Финальная проверка</span>
+            <h2>Чек-лист и ссылки</h2>
+          </div>
+        </div>
+
+        <p>Пройдите по пунктам перед первым рабочим заданием. Галочки можно ставить прямо на странице. Пункты про общую папку нужны только если 1С на другом компьютере.</p>
+
+        <ul class="checklist">
+          <li><label class="check-item"><input type="checkbox"><span>Вы знаете, где открыта 1С и где запущен МОСТ.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Если компьютеры разные — выбран способ «папки», а не HTTP.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Общая папка <code>\\server\share\znakscan</code> существует.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Внутри есть <code>In</code>, <code>Out</code>, <code>Processed</code>.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>У 1С и МОСТа есть «Изменить» в общем доступе и в правах Windows.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>В «Настройках» МОСТа указаны те же три папки.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>1С пишет <code>task_*.csv</code> в <code>In</code> и читает <code>result_*.csv</code> из <code>Out</code>.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Если HTTP: 1С и МОСТ на одном ПК, ключ <code>X-Scan-Key</code> верный.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Тестовое задание прошло: <code>In</code> → телефон → <code>Out</code> → <code>Processed</code>.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>1С импортировала результат; повтор не создаёт дубль.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Нет свежих ошибок в <code>In\rejected</code> и журнале МОСТа.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Ключи и папка обмена закрыты от посторонних учётных записей.</span></label></li>
+        </ul>
+
+        <div class="link-grid">
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">
+            <b>МОСТ на GitHub</b>
+            <span>Описание, настройки, формат файлов и HTTP API.</span>
+            <span class="ext">github.com/ghsns/znakscan-bridge</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge/releases" target="_blank" rel="noopener noreferrer">
+            <b>Все релизы</b>
+            <span>История версий и файлы для скачивания.</span>
+            <span class="ext">github.com/ghsns/znakscan-bridge/releases</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge/releases/latest/download/ZnakScanBridge.exe" target="_blank" rel="noopener noreferrer">
+            <b>Скачать exe напрямую</b>
+            <span>Последняя версия <code>ZnakScanBridge.exe</code>.</span>
+            <span class="ext">latest/download/ZnakScanBridge.exe</span>
+          </a>
+          <a class="link-card" href="#" title="Ссылка-заглушка: страница приложения в RuStore появится позже">
+            <b>Приложение в RuStore</b>
+            <span>Ссылка на страницу приложения появится позже.</span>
+            <span class="ext">скоро</span>
+          </a>
+        </div>
+
+        <div class="hero-actions print-hide">
+          <button class="btn btn-primary" type="button" data-print>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Печать / сохранить в PDF
+          </button>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Сохраните страницу в PDF и положите рядом с рабочим местом. Если обмен сломался, начните с раздела «Если не работает»: там сначала пути, потом права, потом HTTP.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="toc-desktop" aria-label="Оглавление">
+      <p class="toc-title">Содержание</p>
+      <ol class="toc-list">
+        <li><a href="#what-you-need"><span class="num">01</span>Что понадобится</a></li>
+        <li><a href="#how-it-works"><span class="num">02</span>Два способа</a></li>
+        <li><a href="#choose"><span class="num">03</span>Какой способ выбрать</a></li>
+        <li><a href="#step-1"><span class="num">04</span>Шаг 1. Где 1С и МОСТ</a></li>
+        <li><a href="#step-2"><span class="num">05</span>Шаг 2. Общая папка (если 1С на другом ПК)</a></li>
+        <li><a href="#step-3"><span class="num">06</span>Шаг 3. Папки в МОСТе</a></li>
+        <li><a href="#step-4"><span class="num">07</span>Шаг 4. Что должна делать 1С</a></li>
+        <li><a href="#step-5"><span class="num">08</span>Шаг 5. Проверьте цикл</a></li>
+        <li><a href="#step-6"><span class="num">09</span>Шаг 6. Права и блокировки</a></li>
+        <li><a href="#troubleshooting"><span class="num">10</span>Если не работает</a></li>
+        <li><a href="#limits"><span class="num">11</span>Ограничения</a></li>
+        <li><a href="#checklist"><span class="num">12</span>Чек-лист и ссылки</a></li>
+      </ol>
+      <p class="toc-note">Страница работает офлайн. Все картинки — локальные файлы.</p>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>ZnakScan · 1С на сервере</strong>
+          <p>Инструкция для 1С-специалиста и администратора: как связать 1С на сервере с МОСТом через общую папку или HTTP на том же компьютере.</p>
+        </div>
+        <div class="footer-links" aria-label="Полезные ссылки">
+          <a href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">МОСТ</a>
+          <a href="https://github.com/ghsns/znakscan-bridge/releases" target="_blank" rel="noopener noreferrer">Релизы</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: страница приложения появится позже">Приложение ZnakScan</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: раздел поддержки появится позже">Поддержка</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Версия страницы 1.2 · 7 декабря 2026</span>
+        <span>Пути и коды в примерах — демонстрационные. Не используйте их для реальной маркировки.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var printButtons = document.querySelectorAll('[data-print]');
+      var states = [];
+
+      for (var i = 0; i < printButtons.length; i++) {
+        printButtons[i].addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Ссылка «Открыть крупнее» у каждой картинки.
+      var figures = document.querySelectorAll('.figure');
+      for (var f = 0; f < figures.length; f++) {
+        var img = figures[f].querySelector('img');
+        var caption = figures[f].querySelector('figcaption');
+        if (!img || !caption || caption.querySelector('.zoom-link')) {
+          continue;
+        }
+        var zoom = document.createElement('a');
+        zoom.className = 'zoom-link';
+        zoom.href = img.getAttribute('src');
+        zoom.target = '_blank';
+        zoom.rel = 'noopener';
+        zoom.textContent = 'Открыть крупнее';
+        caption.appendChild(document.createTextNode(' '));
+        caption.appendChild(zoom);
+      }
+
+      window.addEventListener('beforeprint', function () {
+        var details = document.querySelectorAll('details');
+        states = [];
+        for (var j = 0; j < details.length; j++) {
+          states.push(details[j].open);
+          details[j].open = true;
+        }
+      });
+
+      window.addEventListener('afterprint', function () {
+        var details = document.querySelectorAll('details');
+        for (var k = 0; k < details.length; k++) {
+          details[k].open = states[k] || false;
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

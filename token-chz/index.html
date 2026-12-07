@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пошаговая инструкция: как получить токен Честного ЗНАКа для ZnakScan через PowerShell-скрипт или расширение браузера. QR, сертификат, КриптоПро, безопасность и ошибки.">
+  <meta name="theme-color" content="#1F7A4D">
+  <title>Токен ЧЗ: скрипт или расширение браузера — инструкция ZnakScan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7A4D'/%3E%3Cpath d='M9 17l4 4 10-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к инструкции</a>
+
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <small>ZnakScan · инструкция</small>
+          <span>Токен ЧЗ</span>
+        </span>
+      </div>
+      <button class="btn btn-ghost print-hide" type="button" data-print>Печать / PDF</button>
+    </div>
+
+    <div class="hero-body">
+      <p class="eyebrow">Токен ЧЗ · два способа</p>
+      <h1>Токен ЧЗ: скрипт или расширение браузера</h1>
+      <p class="lede">Без токена ZnakScan сканирует коды, но не знает их статус в Честном ЗНАКе. Токен добавляет проверку «в обороте / выбыл / не найден». Получить его можно PowerShell-скриптом на ПК или расширением браузера — QR в обоих случаях один и тот же.</p>
+
+      <div class="meta" aria-label="Параметры инструкции">
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          10–15 минут
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="12" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 15.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Windows 10/11
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          КриптоПро + УКЭП
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Android · ZnakScan
+        </span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#why-token">
+          Начать
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn-ghost" type="button" data-print>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Печать / сохранить в PDF
+        </button>
+      </div>
+
+      <div class="promise">
+        <span class="promise-icon" aria-hidden="true">✓</span>
+        <p>Токен только читает статусы. Он не подписывает документы, не заменяет УКЭП и не даёт права вводить или выводить товары из оборота.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main">
+      <details class="toc-mobile" id="toc-mobile">
+        <summary>Оглавление</summary>
+        <ol class="toc-list">
+          <li><a href="#why-token"><span class="num">01</span>Зачем нужен токен</a></li>
+          <li><a href="#two-ways"><span class="num">02</span>Два способа</a></li>
+          <li><a href="#script"><span class="num">03</span>Способ A. PowerShell-скрипт</a></li>
+          <li><a href="#extension"><span class="num">04</span>Способ B. Расширение</a></li>
+          <li><a href="#security"><span class="num">05</span>Безопасность</a></li>
+          <li><a href="#troubleshooting"><span class="num">06</span>Если не работает</a></li>
+          <li><a href="#checklist"><span class="num">07</span>Чек-лист и ссылки</a></li>
+        </ol>
+      </details>
+
+      <!-- ================================================================ -->
+      <section class="section" id="why-token">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <span class="kicker">Зачем</span>
+            <h2>Зачем нужен токен</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Токен ЧЗ — временный ключ доступа к True API Честного ЗНАКа. Приложение отправляет его в запросе и получает статус кода маркировки: <strong>в обороте</strong>, <strong>выбыл</strong> или <strong>не найден</strong>.</p>
+
+        <div class="status-grid">
+          <div class="status-card status-card--ok">
+            <span class="status-icon" aria-hidden="true">✓</span>
+            <b>В обороте</b>
+            <span>Код активен и числится за участником оборота. С ним можно работать дальше по правилам учёта.</span>
+          </div>
+          <div class="status-card status-card--out">
+            <span class="status-icon" aria-hidden="true">↩</span>
+            <b>Выбыл</b>
+            <span>Код уже погашен: продан, списан, утилизирован или выведен из оборота другим способом.</span>
+          </div>
+          <div class="status-card status-card--unknown">
+            <span class="status-icon" aria-hidden="true">?</span>
+            <b>Не найден</b>
+            <span>Честный ЗНАК не знает такой код. Проверьте, тот ли код, тот ли сертификат и не истёк ли токен.</span>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Что работает без токена</span>
+            <p>Сканирование, задания, сверка количества и выгрузка результатов работают и без токена. Но приложение не проверяет статусы в Честном ЗНАКе: в настройках будет написано «нет токена», а коды считаются без проверки.</p>
+          </div>
+        </div>
+
+        <h3>Что важно знать о токене</h3>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Живёт около 10 часов</b><span>Срок зависит от сервера ЧЗ. Когда токен истёк, его нельзя продлить — получают новый.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3.5 12s3-6 8.5-6 8.5 6 8.5 6-3 6-8.5 6-8.5-6-8.5-6z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>Только чтение</b><span>Токен позволяет узнавать статусы и сведения о кодах. Он не дает права менять данные в ЧЗ.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 13l2 2 3.5-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><b>Не подписывает документы</b><span>УПД, ввод и вывод из оборота, списание и передачу товаров подписывает отдельная УКЭП, а не токен.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>Кэш по сертификату</b><span>Скрипт и расширение хранят токен отдельно для каждого сертификата. Переключили сертификат — нужен свой токен.</span></div>
+          </li>
+        </ul>
+
+        <figure class="figure figure--phone">
+          <img src="img/app-token-settings.png" width="1080" height="1500" alt="Настройки ZnakScan: блок «Честный ЗНАК», надпись «нет токена» и кнопка «Загрузить токен»" decoding="async">
+          <figcaption>
+            Настройки → блок «Честный ЗНАК». Пока токена нет, приложение показывает «нет токена» и предупреждает, что статусы не проверяются. Зелёная рамка и метка «1» добавлены при подготовке картинки.
+          </figcaption>
+        </figure>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не путайте с УКЭП</span>
+            <p>Токен ЧЗ — это не электронная подпись. Он не заменяет сертификат УКЭП и не позволяет подписывать документы. Если приложение или сайт просят PIN «для получения токена» прямо в браузере, а не в окне КриптоПро, — это повод остановиться.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="two-ways">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <span class="kicker">Выбор</span>
+            <h2>Два способа получить токен</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Оба способа дают один и тот же QR для приложения. Разница только в том, где вы нажимаете кнопку: в PowerShell или в браузере.</p>
+
+        <div class="option-grid">
+          <article class="option-card">
+            <div class="option-head">
+              <span class="option-mark" aria-hidden="true">A</span>
+              <h3>PowerShell-скрипт</h3>
+            </div>
+            <span class="option-tag">Windows · КриптоПро CSP</span>
+            <p>Отдельный архив <code>cz-token-ps-1.3.zip</code>. Запускается файлом <code>get-cz-token.cmd</code>, спрашивает сертификат и открывает QR-страницу в браузере.</p>
+            <ul class="option-list">
+              <li>Не нужно ставить расширение в браузер.</li>
+              <li>Удобно, если браузерная политика запрещает расширения.</li>
+              <li>Можно запускать из PowerShell и добавлять в свои сценарии.</li>
+            </ul>
+            <p class="option-foot"><b>Кому:</b> если на ПК есть КриптоПро CSP, сертификат УКЭП и разрешён запуск <code>.cmd</code>.</p>
+          </article>
+
+          <article class="option-card option-card--b">
+            <div class="option-head">
+              <span class="option-mark" aria-hidden="true">B</span>
+              <h3>Расширение браузера</h3>
+            </div>
+            <span class="option-tag">Chrome · Opera · Edge · Яндекс</span>
+            <p>Архив <code>cz-token-ext-1.1.6.zip</code>. Загружается как распакованное расширение, работает на <code>markirovka.crpt.ru</code> и показывает панель с QR.</p>
+            <ul class="option-list">
+              <li>Один клик по иконке — панель уже на странице ЧЗ.</li>
+              <li>Не нужно открывать PowerShell.</li>
+              <li>Нужен КриптоПро ЭЦП Browser Plug-in, а не только CSP.</li>
+            </ul>
+            <p class="option-foot"><b>Кому:</b> если браузер поддерживается и можно включить режим разработчика или установить расширение из магазина.</p>
+          </article>
+        </div>
+
+        <h3>Когда какой способ выбрать</h3>
+
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Ситуация</th>
+                <th>Что удобнее</th>
+                <th>Почему</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Нельзя ставить расширения</td>
+                <td>Скрипт</td>
+                <td>Не трогает браузер и его настройки.</td>
+              </tr>
+              <tr>
+                <td>Режим разработчика запрещён политикой</td>
+                <td>Скрипт</td>
+                <td>Не требует <code>chrome://extensions</code> и загрузки папки.</td>
+              </tr>
+              <tr>
+                <td>Нужно получать токен из PowerShell</td>
+                <td>Скрипт</td>
+                <td>Можно вызывать <code>get-cz-token.cmd</code> вручную или из сценария.</td>
+              </tr>
+              <tr>
+                <td>Браузер поддерживается, нужен один клик</td>
+                <td>Расширение</td>
+                <td>Панель открывается прямо на <code>markirovka.crpt.ru</code>.</td>
+              </tr>
+              <tr>
+                <td>Часто переключаете сертификаты</td>
+                <td>Любой</td>
+                <td>Оба способа хранят кэш отдельно по каждому сертификату.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">QR один и тот же</span>
+            <p>Приложение не знает, каким способом получен токен. Отсканировали QR — токен загружен. Если один способ не работает, можно переключиться на другой, не меняя настройки приложения. 1С в получении токена не участвует: он нужен приложению ZnakScan, а не учётной программе.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="script">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <span class="kicker">Способ A</span>
+            <h2>PowerShell-скрипт</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Скрипт подписывает запрос вашей УКЭП через КриптоПро, получает временный токен и строит локальную QR-страницу. Закрытый ключ и PIN остаются в КриптоПро.</p>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="12" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 15.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Windows 10 или 11</b><span>PowerShell 5.1 уже входит в систему. Отдельно ставить PowerShell не нужно.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-2.8 7.6-7 9-4.2-1.4-7-4.6-7-9V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><b>КриптоПро CSP</b><span>Тот же, с которым вы входите в личный кабинет Честного ЗНАКа.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12h5M8 15h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Сертификат УКЭП с ключом</b><span>Действующий сертификат в хранилище «Личное». Если ключ на носителе — носитель подключён.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16M12 3.5c2.5 2.5 2.5 14 0 17M12 3.5c-2.5 2.5-2.5 14 0 17" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>Интернет</b><span>Нужен только для запроса к <code>markirovka.crpt.ru</code>. Сам QR строится локально.</span></div>
+          </li>
+        </ul>
+
+        <article class="method-step">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">1</span>
+            <h3>Скачайте архив скрипта</h3>
+          </div>
+          <p>Возьмите <code>cz-token-ps-1.3.zip</code> со страницы релиза. Не запускайте файлы прямо из архива: сначала распакуйте.</p>
+
+          <div class="download">
+            <div class="download-main">
+              <span class="download-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 4v10M8 10l4 4 4-4M5 18.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <b>PowerShell-скрипт 1.3</b>
+                <code>cz-token-ps-1.3.zip</code>
+                <small>GitHub Releases · около 28 КБ · Windows</small>
+              </div>
+            </div>
+            <a class="bridge-link" href="https://github.com/ghsns/znakscan-cz-token/releases/tag/ps-v1.3" target="_blank" rel="noopener noreferrer">Открыть релиз</a>
+          </div>
+
+          <p class="step-note">Прямая ссылка на файл: <a href="https://github.com/ghsns/znakscan-cz-token/releases/download/ps-v1.3/cz-token-ps-1.3.zip" target="_blank" rel="noopener noreferrer">cz-token-ps-1.3.zip</a>.</p>
+
+          <div class="callout callout--info">
+            <span class="callout-icon" aria-hidden="true">i</span>
+            <div>
+              <span class="callout-label">Что внутри</span>
+              <p>После распаковки рядом должны лежать <code>get-cz-token.cmd</code>, <code>get-cz-token.ps1</code>, <code>qrcode.js</code> и <code>README.md</code>. Если <code>qrcode.js</code> нет, QR-страница не соберётся.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="method-step">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">2</span>
+            <h3>Распакуйте и запустите</h3>
+          </div>
+          <p>Распакуйте архив в постоянную папку и дважды щёлкните <code>get-cz-token.cmd</code>. Откроется чёрное окно PowerShell. Не запускайте <code>get-cz-token.ps1</code> напрямую: <code>.cmd</code> сам обходит ограничение политики выполнения и оставляет окно открытым при ошибке.</p>
+
+          <ul>
+            <li>Если Windows показывает предупреждение SmartScreen, нажмите «Подробнее» → «Выполнить в любом случае» — только если архив скачан с официального релиза.</li>
+            <li>Если архив был скачан из интернета, перед распаковкой откройте его свойства и нажмите «Разблокировать».</li>
+            <li>Носитель с ключом подключён до запуска. Если сертификат в «Личном» хранилище не виден, скрипт не сможет подписать запрос.</li>
+          </ul>
+
+          <div class="callout callout--warn">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <div>
+              <span class="callout-label">Не запускайте из архива</span>
+              <p>Файлы рядом с <code>qrcode.js</code> должны лежать в обычной папке. Из временной папки архива скрипт может не найти библиотеку QR и не собрать страницу.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="method-step">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">3</span>
+            <h3>Выберите сертификат и подтвердите PIN</h3>
+          </div>
+          <p>В окне PowerShell появится список сертификатов. Введите номер нужного и нажмите Enter. Затем откроется окно КриптоПро: подтвердите доступ к ключу и введите PIN, если он есть у носителя.</p>
+
+          <ul>
+            <li>Выбирайте действующий сертификат УКЭП, у которого есть закрытый ключ.</li>
+            <li>Если сертификатов несколько, ориентируйтесь на организацию и срок действия. Отпечаток можно посмотреть командой <code>get-cz-token.cmd -ListCertificates</code>, полное имя — с параметром <code>-ShowSubject</code>.</li>
+            <li>Если для сертификата уже есть действующий токен, скрипт может показать QR сразу, без окна КриптоПро и без PIN.</li>
+          </ul>
+
+          <div class="callout callout--danger">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <div>
+              <span class="callout-label">PIN — только в окне КриптоПро</span>
+              <p>Скрипт не спрашивает PIN в командной строке и не передаёт его в командах. Если PIN просят в чате, на сайте или в незнакомом окне — не вводите.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="method-step">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">4</span>
+            <h3>Откройте QR и отсканируйте его в приложении</h3>
+          </div>
+          <p>После подписи скрипт соберёт локальную страницу с крупным QR и откроет её в браузере. Если браузер не открылся, в окне скрипта будет путь к файлу — откройте его вручную.</p>
+
+          <figure class="figure figure--pc">
+            <img src="img/script-qr-page.png" width="840" height="800" alt="Демонстрационная QR-страница скрипта: заголовок «Токен True API», крупный QR-код и подпись «демо-QR»" decoding="async">
+            <figcaption>
+              Так выглядит QR-страница скрипта. Здесь QR демонстрационный: он не содержит реального токена и не подойдёт для подключения.
+            </figcaption>
+          </figure>
+
+          <p>В приложении откройте <strong>Настройки → Честный ЗНАК → Загрузить токен</strong> и наведите камеру на QR на экране ПК.</p>
+
+          <figure class="figure figure--phone">
+            <img src="img/app-token-qr-scan.png" width="1080" height="2220" alt="Экран ZnakScan «Токен ЧЗ»: камера с зелёной рамкой и подсказкой «Наведите на QR в браузере»" decoding="async">
+            <figcaption>
+              Экран сканирования QR в приложении. Держите телефон напротив QR на экране ПК, пока приложение не подтвердит загрузку.
+            </figcaption>
+          </figure>
+
+          <div class="callout callout--info">
+            <span class="callout-icon" aria-hidden="true">i</span>
+            <div>
+              <span class="callout-label">Если QR разбит на части</span>
+              <p>Длинный токен может быть показан несколькими QR-кадрами. Не убирайте телефон: дождитесь, пока страница сменит часть, и дайте приложению собрать все части. Если собрать не удалось — получите токен заново.</p>
+            </div>
+          </div>
+
+          <div class="result">
+            <div class="result-head"><span class="check" aria-hidden="true">✓</span> Что должно получиться</div>
+            <ul>
+              <li>В приложении появился токен и срок действия.</li>
+              <li>При сканировании кодов показывается статус ЧЗ, а не «нет токена».</li>
+              <li>В окне скрипта нет ошибки, QR-страница открыта, токен действует до указанного срока.</li>
+            </ul>
+          </div>
+
+          <div class="callout callout--info">
+            <span class="callout-icon" aria-hidden="true">i</span>
+            <div>
+              <span class="callout-label">В следующие дни</span>
+              <p>Запустите <code>get-cz-token.cmd</code> снова. Если для выбранного сертификата токен ещё действует, QR появится сразу. Принудительно обновить токен можно командой <code>get-cz-token.cmd -Refresh</code>.</p>
+            </div>
+          </div>
+
+          <p class="step-note">Подробная инструкция по скрипту: <a href="https://telegra.ph/Kak-poluchit-QR-kod-tokena-CHestnogo-ZNAKa-cherez-PowerShell-11-30" target="_blank" rel="noopener noreferrer">«Как получить QR-код токена Честного ЗНАКа через PowerShell»</a>.</p>
+        </article>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="extension">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <span class="kicker">Способ B</span>
+            <h2>Расширение браузера</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Расширение работает на странице <code>markirovka.crpt.ru</code>: вы выбираете сертификат, нажимаете кнопку и получаете QR. Закрытый ключ и PIN обрабатывает КриптоПро.</p>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16M12 3.5c2.5 2.5 2.5 14 0 17M12 3.5c-2.5 2.5-2.5 14 0 17" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>Chrome, Opera, Edge или Яндекс Браузер</b><span>Подойдёт Chromium-браузер версии 111 или новее. Internet Explorer и старые сборки не поддерживаются.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-2.8 7.6-7 9-4.2-1.4-7-4.6-7-9V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><b>КриптоПро CSP + Browser Plug-in</b><span>Нужны оба компонента. Один CSP без плагина расширение не подпишет запрос.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12h5M8 15h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Сертификат УКЭП в «Личном»</b><span>Действующий сертификат с закрытым ключом. Носитель подключён, если ключ не в хранилище ПК.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5.5h16v11H4z" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Доступ к странице расширений</b><span>Нужно открыть <code>chrome://extensions</code> или аналог и включить режим разработчика, если ставите из ZIP.</span></div>
+          </li>
+        </ul>
+
+        <article class="method-step method-step--b">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">1</span>
+            <h3>Скачайте архив расширения</h3>
+          </div>
+          <p>Возьмите <code>cz-token-ext-1.1.6.zip</code> со страницы релиза. Внутри должен быть <code>manifest.json</code>.</p>
+
+          <div class="download">
+            <div class="download-main">
+              <span class="download-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 4v10M8 10l4 4 4-4M5 18.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <b>Расширение 1.1.6</b>
+                <code>cz-token-ext-1.1.6.zip</code>
+                <small>GitHub Releases · Chromium MV3 · Windows</small>
+              </div>
+            </div>
+            <a class="bridge-link" href="https://github.com/ghsns/znakscan-cz-token/releases/tag/ext-v1.1.6" target="_blank" rel="noopener noreferrer">Открыть релиз</a>
+          </div>
+
+          <p class="step-note">Прямая ссылка на файл: <a href="https://github.com/ghsns/znakscan-cz-token/releases/download/ext-v1.1.6/cz-token-ext-1.1.6.zip" target="_blank" rel="noopener noreferrer">cz-token-ext-1.1.6.zip</a>.</p>
+        </article>
+
+        <article class="method-step method-step--b">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">2</span>
+            <h3>Загрузите распакованное расширение</h3>
+          </div>
+          <p>Распакуйте архив в постоянную папку. Откройте страницу расширений своего браузера, включите режим разработчика и нажмите «Загрузить распакованное расширение». Выберите папку, внутри которой лежит <code>manifest.json</code>.</p>
+
+          <div class="table-wrap">
+            <table class="simple">
+              <thead>
+                <tr>
+                  <th>Браузер</th>
+                  <th>Адрес страницы расширений</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Chrome / Chromium-GOST</td>
+                  <td><code>chrome://extensions</code></td>
+                </tr>
+                <tr>
+                  <td>Opera</td>
+                  <td><code>opera://extensions</code></td>
+                </tr>
+                <tr>
+                  <td>Edge</td>
+                  <td><code>edge://extensions</code></td>
+                </tr>
+                <tr>
+                  <td>Яндекс Браузер</td>
+                  <td><code>browser://extensions</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+          <ul>
+            <li>Включите «Режим разработчика» — без него кнопка загрузки распакованной папки может быть недоступна.</li>
+            <li>Выбирайте папку с <code>manifest.json</code>, а не сам ZIP-файл.</li>
+            <li>После установки закрепите расширение на панели: значок пазла → закрепить.</li>
+          </ul>
+
+          <div class="callout callout--warn">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <div>
+              <span class="callout-label">Режим разработчика запрещён</span>
+              <p>Если политика браузера не разрешает режим разработчика или загрузку распакованных расширений, не обходите запрет. Используйте PowerShell-скрипт или согласуйте установку с ИТ-специалистом.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="method-step method-step--b">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">3</span>
+            <h3>Откройте ЧЗ и выберите сертификат</h3>
+          </div>
+          <p>Перейдите на <code>markirovka.crpt.ru</code>, нажмите иконку расширения и выберите сертификат УКЭП. Если для него уже есть действующий токен, QR появится сразу. Если нет — нажмите «Получить новый токен» и подтвердите доступ в окне КриптоПро.</p>
+
+          <figure class="figure figure--pc">
+            <img src="img/ext-panel-qr.png" width="440" height="630" alt="Панель расширения «Токен True API»: выбор сертификата, кнопка «Получить новый токен» и QR-код" decoding="async">
+            <figcaption>
+              Панель расширения на странице ЧЗ: сертификат, кнопка получения токена и QR. QR здесь демонстрационный.
+            </figcaption>
+          </figure>
+
+          <div class="callout callout--info">
+            <span class="callout-icon" aria-hidden="true">i</span>
+            <div>
+              <span class="callout-label">Если сертификат не виден</span>
+              <p>Обновите панель кнопкой ↻, проверьте носитель и хранилище «Личное» в инструментах КриптоПро. Если сертификат есть, но ключ недоступен, расширение не сможет подписать запрос.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="method-step method-step--b">
+          <div class="method-step-head">
+            <span class="method-step-num" aria-hidden="true">4</span>
+            <h3>Отсканируйте QR в приложении</h3>
+          </div>
+          <p>В ZnakScan откройте <strong>Настройки → Честный ЗНАК → Загрузить токен</strong> и наведите камеру на QR из панели расширения. Если QR плотный, нажмите на него — расширение покажет крупный код на весь экран.</p>
+
+          <ul>
+            <li>Если QR разбит на части, они меняются примерно каждые 2,5 секунды. Сканируйте по очереди и не убирайте телефон.</li>
+            <li>Если панель не появилась, нажмите иконку расширения ещё раз: вкладка могла уйти на другую страницу.</li>
+            <li>Токен действует около 10 часов. После истечения нажмите «Получить новый токен».</li>
+          </ul>
+
+          <div class="result">
+            <div class="result-head"><span class="check" aria-hidden="true">✓</span> Что должно получиться</div>
+            <ul>
+              <li>В приложении загружен токен, видны срок действия и статус проверки.</li>
+              <li>Панель расширения показывает QR для текущего сертификата.</li>
+              <li>При следующем открытии токен берётся из кэша, пока не истёк.</li>
+            </ul>
+          </div>
+
+          <p class="step-note">Подробная инструкция по расширению: <a href="https://telegra.ph/Kak-ustanovit-rasshirenie-Token-True-API-dlya-CHZ-i-poluchit-QR-kod-11-30" target="_blank" rel="noopener noreferrer">«Как установить расширение "Токен True API для ЧЗ" и получить QR-код»</a>.</p>
+        </article>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="security">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div>
+            <span class="kicker">Безопасность</span>
+            <h2>Что не следует делать</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Токен — временный, но его всё равно нельзя публиковать. Закрытый ключ УКЭП при этом не покидает носитель: и скрипт, и расширение просят КриптоПро подписать только строку запроса.</p>
+
+        <div class="safety-grid">
+          <div class="safety">
+            <span class="safety-num" aria-hidden="true">1</span>
+            <div><b>Ключ остаётся на носителе</b><span>Скрипт и расширение не копируют закрытый ключ и не сохраняют его в файл или браузер.</span></div>
+          </div>
+          <div class="safety">
+            <span class="safety-num" aria-hidden="true">2</span>
+            <div><b>Токен не пересылают</b><span>Не отправляйте токен в чаты, почту и мессенджеры, не публикуйте QR в открытых каналах.</span></div>
+          </div>
+          <div class="safety">
+            <span class="safety-num" aria-hidden="true">3</span>
+            <div><b>PIN — только в окне КриптоПро</b><span>Ни скрипт, ни расширение не должны спрашивать PIN в браузере. Если просят — остановитесь.</span></div>
+          </div>
+          <div class="safety">
+            <span class="safety-num" aria-hidden="true">4</span>
+            <div><b>Кэш отдельный по сертификату</b><span>Токен одного сертификата не подставляется другому. При смене сертификата нужен новый токен.</span></div>
+          </div>
+          <div class="safety">
+            <span class="safety-num" aria-hidden="true">5</span>
+            <div><b>Токен временный</b><span>Около 10 часов, после истечения его нельзя продлить — получают новый. Не храните токен как постоянный ключ.</span></div>
+          </div>
+          <div class="safety">
+            <span class="safety-num" aria-hidden="true">6</span>
+            <div><b>Проверяйте источник</b><span>Скачивайте архив только со страницы релиза. Не запускайте чужие «кряки» и «активаторы» для ЧЗ.</span></div>
+          </div>
+        </div>
+
+        <div class="callout callout--danger">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Если QR или токен попали в чужие руки</span>
+            <p>Не паникуйте: токен даёт только чтение и действует ограниченное время. Прекратите публикацию, дождитесь истечения или получите новый токен, проверьте, не было ли подозрительных запросов к вашим кодам. При сомнениях обратитесь к администратору ЧЗ.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Расширение — не официальный продукт ЦРПТ</span>
+            <p>ZnakScan и расширение «Токен True API для ЧЗ» не являются официальными продуктами ЦРПТ или «Честного ЗНАКа». Это вспомогательные инструменты для работы с вашим сертификатом.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="troubleshooting">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">6</span>
+          <div>
+            <span class="kicker">Ошибки</span>
+            <h2>Если не работает</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Сначала определите, где остановились: сертификат, КриптоПро, QR или само приложение. Ниже — самые частые случаи для обоих способов.</p>
+
+        <div class="faq">
+          <details>
+            <summary>Плагин КриптоПро не отвечает</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Не установлен или не включён КриптоПро ЭЦП Browser Plug-in. Одного CSP недостаточно для расширения.</p>
+              <p><span class="label">Что сделать</span>Установите плагин, перезапустите браузер. Проверьте, что браузер поддерживается. Если плагин не работает в вашем браузере, используйте PowerShell-скрипт.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Сертификат не найден</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Сертификат лежит не в хранилище «Личное», у него нет закрытого ключа, не подключён носитель или выбран другой пользователь Windows.</p>
+              <p><span class="label">Что сделать</span>Проверьте сертификат в инструментах КриптоПро, подключите носитель и обновите панель. Для скрипта посмотрите список командой <code>get-cz-token.cmd -ListCertificates</code>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Неверный PIN</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Опечатка, включён Caps Lock или PIN вводится не для того носителя.</p>
+              <p><span class="label">Что сделать</span>Введите PIN заново в окне КриптоПро. Не подбирайте PIN: после нескольких попыток носитель может заблокироваться. Если PIN забыт, используйте PUK или обратитесь к администратору.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>QR разбит на части</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Токен длинный, поэтому страница показывает несколько QR-кадров. Приложение должно собрать их по очереди.</p>
+              <p><span class="label">Что сделать</span>Держите телефон напротив экрана, дождитесь смены частей и не закрывайте страницу. Если приложение не собрало код, получите токен заново и попробуйте ещё раз.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Токен истёк</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Прошло около 10 часов или сервер ЧЗ отозвал токен.</p>
+              <p><span class="label">Что сделать</span>Получите новый токен тем же способом. Для скрипта можно запустить <code>get-cz-token.cmd -Refresh</code>. Старый QR больше не нужен.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ошибка HTTP 403</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Сервер не принял подпись: неподходящий сертификат, неверное системное время, старая версия КриптоПро или нет доступа у организации.</p>
+              <p><span class="label">Что сделать</span>Проверьте сертификат УКЭП, дату и время на ПК, версию КриптоПро. Получите новый токен. Если 403 повторяется, проверьте доступ организации в личном кабинете ЧЗ.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Расширение не загружается</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Выбрана не та папка, в папке нет <code>manifest.json</code>, браузер слишком старый или архив распакован не полностью.</p>
+              <p><span class="label">Что сделать</span>Распакуйте архив заново в обычную папку, выберите папку с <code>manifest.json</code>, обновите браузер до версии 111 или новее. Не выбирайте сам ZIP-файл.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Режим разработчика запрещён</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Корпоративная политика браузера запрещает загрузку распакованных расширений.</p>
+              <p><span class="label">Что сделать</span>Не обходите запрет. Используйте PowerShell-скрипт или согласуйте установку с ИТ-специалистом. Если появится версия в магазине, политика может разрешать установку из магазина.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Скрипт не запускается или окно сразу закрылось</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Запущен <code>.ps1</code> вместо <code>.cmd</code>, сработала политика выполнения или Windows заблокировала скачанный архив.</p>
+              <p><span class="label">Что сделать</span>Запускайте <code>get-cz-token.cmd</code>. Разблокируйте архив в свойствах перед распаковкой. Для паузы после шагов используйте <code>get-cz-token.cmd -StepPause</code>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>QR-страница не открылась</summary>
+            <div class="faq-body">
+              <p><span class="label">Причина</span>Браузер по умолчанию не открыл локальный файл или рядом со скриптом нет <code>qrcode.js</code>.</p>
+              <p><span class="label">Что сделать</span>Посмотрите путь к QR-странице в окне скрипта и откройте файл вручную. Проверьте, что <code>qrcode.js</code> лежит рядом с <code>get-cz-token.ps1</code>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Если ничего не помогло</span>
+            <p>Проверьте тот же сертификат в личном кабинете Честного ЗНАКа: вход в кабинет и получение токена используют одну УКЭП. Если кабинет не пускает, проблема не в ZnakScan, а в сертификате или доступе организации.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="checklist">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">7</span>
+          <div>
+            <span class="kicker">Финал</span>
+            <h2>Чек-лист и ссылки</h2>
+          </div>
+        </div>
+
+        <p>Пройдите по пунктам после первого получения токена. Галочки можно ставить прямо на странице.</p>
+
+        <ul class="checklist">
+          <li><label class="check-item"><input type="checkbox"><span>Токен получен выбранным способом: скриптом или расширением.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>QR отсканирован в приложении: Настройки → Честный ЗНАК → Загрузить токен.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>В приложении виден токен и срок действия, а не «нет токена».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Проверен один известный код со статусом «в обороте».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Проверен один выбывший код — приложение показывает «выбыл», а не ошибку.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Токен не старше 10 часов; после истечения понятно, как получить новый.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Закрытый ключ не выгружался, PIN вводился только в окне КриптоПро.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>QR и токен не опубликованы в чатах, почте и открытых каналах.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Известно, что делать при 403, истечении токена и запрете расширений.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Для работы с документами по-прежнему используется отдельная УКЭП, а не токен.</span></label></li>
+        </ul>
+
+        <div class="link-grid">
+          <a class="link-card" href="https://github.com/ghsns/znakscan-cz-token/releases/tag/ps-v1.3" target="_blank" rel="noopener noreferrer">
+            <b>Скрипт 1.3</b>
+            <span>Страница релиза и архив <code>cz-token-ps-1.3.zip</code>.</span>
+            <span class="ext">releases/tag/ps-v1.3</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-cz-token/releases/tag/ext-v1.1.6" target="_blank" rel="noopener noreferrer">
+            <b>Расширение 1.1.6</b>
+            <span>Страница релиза и архив <code>cz-token-ext-1.1.6.zip</code>.</span>
+            <span class="ext">releases/tag/ext-v1.1.6</span>
+          </a>
+          <a class="link-card" href="https://telegra.ph/Kak-poluchit-QR-kod-tokena-CHestnogo-ZNAKa-cherez-PowerShell-11-30" target="_blank" rel="noopener noreferrer">
+            <b>Инструкция скрипта</b>
+            <span>Подробный текст по PowerShell-скрипту и его параметрам.</span>
+            <span class="ext">telegra.ph · PowerShell</span>
+          </a>
+          <a class="link-card" href="https://telegra.ph/Kak-ustanovit-rasshirenie-Token-True-API-dlya-CHZ-i-poluchit-QR-kod-11-30" target="_blank" rel="noopener noreferrer">
+            <b>Инструкция расширения</b>
+            <span>Установка из ZIP, работа на странице ЧЗ и ошибки плагина.</span>
+            <span class="ext">telegra.ph · расширение</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-cz-token" target="_blank" rel="noopener noreferrer">
+            <b>Репозиторий</b>
+            <span>Исходники, история версий и все релизы.</span>
+            <span class="ext">github.com/ghsns/znakscan-cz-token</span>
+          </a>
+          <a class="link-card" href="#" title="Ссылка-заглушка: страница приложения в RuStore появится позже">
+            <b>Приложение в RuStore</b>
+            <span>Ссылка на страницу приложения появится позже.</span>
+            <span class="ext">скоро</span>
+          </a>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Что не обещаем</span>
+            <p>Названия пунктов в браузере и КриптоПро могут отличаться от версии к версии. Если у вас запрещены расширения, используйте скрипт.</p>
+          </div>
+        </div>
+
+        <div class="hero-actions print-hide">
+          <button class="btn btn-primary" type="button" data-print>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Печать / сохранить в PDF
+          </button>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Сохраните страницу в PDF и положите рядом с рабочим местом. Если что-то сбилось, начните с раздела «Если не работает»: там разобраны плагин, сертификат, PIN, части QR, 403 и запрет расширений.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="toc-desktop" aria-label="Оглавление">
+      <p class="toc-title">Содержание</p>
+      <ol class="toc-list">
+        <li><a href="#why-token"><span class="num">01</span>Зачем нужен токен</a></li>
+        <li><a href="#two-ways"><span class="num">02</span>Два способа</a></li>
+        <li><a href="#script"><span class="num">03</span>Способ A. PowerShell-скрипт</a></li>
+        <li><a href="#extension"><span class="num">04</span>Способ B. Расширение</a></li>
+        <li><a href="#security"><span class="num">05</span>Безопасность</a></li>
+        <li><a href="#troubleshooting"><span class="num">06</span>Если не работает</a></li>
+        <li><a href="#checklist"><span class="num">07</span>Чек-лист и ссылки</a></li>
+      </ol>
+      <p class="toc-note">Страница работает офлайн. Все картинки — локальные файлы. QR на странице демонстрационные.</p>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>ZnakScan · Токен ЧЗ</strong>
+          <p>Инструкция для владельца склада, кладовщика или ИТ-специалиста. Два способа получить токен Честного ЗНАКа: PowerShell-скрипт и расширение браузера.</p>
+        </div>
+        <div class="footer-links" aria-label="Полезные ссылки">
+          <a href="https://github.com/ghsns/znakscan-cz-token/releases/tag/ps-v1.3" target="_blank" rel="noopener noreferrer">Скрипт 1.3</a>
+          <a href="https://github.com/ghsns/znakscan-cz-token/releases/tag/ext-v1.1.6" target="_blank" rel="noopener noreferrer">Расширение 1.1.6</a>
+          <a href="https://github.com/ghsns/znakscan-cz-token" target="_blank" rel="noopener noreferrer">Репозиторий</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: страница приложения появится позже">Приложение ZnakScan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Версия страницы 1.0 · 6 декабря 2026</span>
+        <span>Все QR и сертификаты на странице демонстрационные. Не используйте их для реального подключения.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var printButtons = document.querySelectorAll('[data-print]');
+      var states = [];
+
+      for (var i = 0; i < printButtons.length; i++) {
+        printButtons[i].addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Ссылка «Открыть крупнее» у каждого скриншота.
+      var figures = document.querySelectorAll('.figure');
+      for (var f = 0; f < figures.length; f++) {
+        var img = figures[f].querySelector('img');
+        var caption = figures[f].querySelector('figcaption');
+        if (!img || !caption || caption.querySelector('.zoom-link')) {
+          continue;
+        }
+        var zoom = document.createElement('a');
+        zoom.className = 'zoom-link';
+        zoom.href = img.getAttribute('src');
+        zoom.target = '_blank';
+        zoom.rel = 'noopener';
+        zoom.textContent = 'Открыть крупнее';
+        caption.appendChild(document.createTextNode(' '));
+        caption.appendChild(zoom);
+      }
+
+      window.addEventListener('beforeprint', function () {
+        var details = document.querySelectorAll('details');
+        states = [];
+        for (var j = 0; j < details.length; j++) {
+          states.push(details[j].open);
+          details[j].open = true;
+        }
+      });
+
+      window.addEventListener('afterprint', function () {
+        var details = document.querySelectorAll('details');
+        for (var k = 0; k < details.length; k++) {
+          details[k].open = states[k] || false;
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

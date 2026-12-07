@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пошаговая инструкция: как подключить телефон с ZnakScan к 1С как Bluetooth-сканер. Сопряжение с Windows, COM-порт, настройка драйвера и проверка.">
+  <meta name="theme-color" content="#1F7A4D">
+  <title>Телефон как Bluetooth-сканер для 1С — инструкция ZnakScan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7A4D'/%3E%3Cpath d='M9 17l4 4 10-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к инструкции</a>
+
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <small>ZnakScan · инструкция</small>
+          <span>Bluetooth-сканер для 1С</span>
+        </span>
+      </div>
+      <button class="btn btn-ghost print-hide" type="button" data-print>Печать / PDF</button>
+    </div>
+
+    <div class="hero-body">
+      <p class="eyebrow">Вариант 1 · без МОСТа</p>
+      <h1>Телефон как Bluetooth-сканер для 1С</h1>
+      <p class="lede">Пошагово: включите режим в приложении, сопрягите телефон с Windows, найдите COM-порт и настройте 1С. Интернет не нужен — только Bluetooth.</p>
+
+      <div class="meta" aria-label="Параметры инструкции">
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          15–20 минут
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17.5h16M6.5 17.5V9l5.5-4 5.5 4v8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Новичок
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="12" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 15.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Windows 10/11 · Android
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5c4.5-4 11.5-4 16 0M7 12c3-2.7 7-2.7 10 0M10 15.5c1.3-1.2 2.7-1.2 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+          Без интернета
+        </span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#what-you-need">
+          Начать
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn-ghost" type="button" data-print>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Печать / сохранить в PDF
+        </button>
+      </div>
+
+      <div class="promise">
+        <span class="promise-icon" aria-hidden="true">✓</span>
+        <p>Код с телефона попадает в поле 1С так же, как от обычного USB-сканера. Без провода, без установки приложения на ПК и без интернета.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main">
+      <details class="toc-mobile" id="toc-mobile">
+        <summary>Оглавление</summary>
+        <ol class="toc-list">
+          <li><a href="#what-you-need"><span class="num">01</span>Что понадобится</a></li>
+          <li><a href="#how-it-works"><span class="num">02</span>Как это работает</a></li>
+          <li><a href="#step-1"><span class="num">03</span>Шаг 1. Включите Bluetooth</a></li>
+          <li><a href="#step-2"><span class="num">04</span>Шаг 2. Откройте режим</a></li>
+          <li><a href="#step-3"><span class="num">05</span>Шаг 3. Сделайте телефон видимым</a></li>
+          <li><a href="#step-4"><span class="num">06</span>Шаг 4. Сопрягите с ПК</a></li>
+          <li><a href="#step-5"><span class="num">07</span>Шаг 5. Узнайте COM-порт</a></li>
+          <li><a href="#step-6"><span class="num">08</span>Шаг 6. Настройте приложение</a></li>
+          <li><a href="#step-7"><span class="num">09</span>Шаг 7. Настройте 1С</a></li>
+          <li><a href="#step-8"><span class="num">10</span>Шаг 8. Проверьте</a></li>
+          <li><a href="#troubleshooting"><span class="num">11</span>Если не работает</a></li>
+          <li><a href="#bridge"><span class="num">12</span>Когда нужен МОСТ</a></li>
+          <li><a href="#checklist"><span class="num">13</span>Чек-лист</a></li>
+        </ol>
+      </details>
+
+      <!-- ================================================================ -->
+      <section class="section" id="what-you-need">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Подготовка</span>
+            <h2>Что понадобится</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Ничего покупать не нужно, если на компьютере уже есть Bluetooth. Вот минимальный набор:</p>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="12" rx="1.6" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Windows 10 или 11</b><span>И включённый Bluetooth на ПК — встроенный или USB-адаптер.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Android-телефон с ZnakScan</b><span>Android 8.0 или новее. Приложение уже установлено и открывается.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 19.5V8l5.5-3.5L17.5 8v11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 19.5v-5h5v5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>1С: УТ, УНФ, ERP или Розница</b><span>Названия меню могут немного отличаться — это нормально.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Драйвер «1С:Сканеры штрихкода»</b><span>Вариант NativeAPI или поддержка COM-сканера в конфигурации.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>15–20 минут</b><span>И тестовая база или копия документа — чтобы проверить без риска.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3.5l7 3v5.2c0 4.4-2.8 7.5-7 8.8-4.2-1.3-7-4.4-7-8.8V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><b>Разрешение на настройку</b><span>Если база рабочая — попросите 1С-специалиста сделать копию или тестовую базу.</span></div>
+          </li>
+        </ul>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>Не начинайте с рабочей базы в час пик. Настройка сама по себе не меняет документы, но ошибка в порте или суффиксе может испортить ввод. Сделайте копию базы или используйте тестовый документ.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Держите телефон и компьютер рядом — в пределах 1–2 метров. Так сопряжение и поиск порта проходят быстрее, а связь не обрывается.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Схема</span>
+            <h2>Как это работает</h2>
+          </div>
+        </div>
+
+        <p>Телефон снимает код камерой и отправляет строку по Bluetooth. Для Windows это выглядит как обычный последовательный порт — COM-порт. 1С открывает этот порт и читает код так же, как от проводного сканера.</p>
+
+        <div class="flow" role="img" aria-label="Схема: телефон передаёт код по Bluetooth SPP в COM-порт Windows, оттуда в 1С">
+          <div class="flow-card">
+            <span class="flow-kicker">1 · Телефон</span>
+            <b>Камера читает код</b>
+            <span>ZnakScan распознаёт DataMatrix</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>Bluetooth</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">2 · SPP</span>
+            <b>Беспроводной «кабель»</b>
+            <span>Профиль последовательного порта</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>COM</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">3 · Windows</span>
+            <b>Виртуальный COMx</b>
+            <span>Например, COM3 · 9600 · 8N1</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>строка</span></div>
+          <div class="flow-card highlight">
+            <span class="flow-kicker">4 · 1С</span>
+            <b>Поле документа</b>
+            <span>Код и Enter — как от сканера</span>
+          </div>
+        </div>
+
+        <ul class="flow-note">
+          <li>Интернет не нужен</li>
+          <li>Один телефон — один ПК</li>
+          <li>Задания и результаты — это уже МОСТ</li>
+        </ul>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Простыми словами</span>
+            <p>Bluetooth SPP — это «беспроводной COM-кабель». Телефон не превращается в клавиатуру и не «печатает» символы: Windows создаёт порт, а 1С читает из него строки. Поэтому в настройках 1С нужен именно COM-порт, а не «Клавиатура».</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-1">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <span class="kicker">Шаг 1</span>
+            <h2>Включите Bluetooth</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Bluetooth должен быть включён на обоих устройствах. На компьютере: <strong>Пуск → Параметры → Bluetooth и устройства</strong> и переключатель <strong>Bluetooth</strong> в положение «Вкл.». На телефоне: шторка быстрых настроек → Bluetooth, или <strong>Настройки → Подключённые устройства</strong>.</p>
+        </div>
+
+        <h3>На компьютере</h3>
+        <figure class="figure--pc figure">
+          <img src="img/step-01-win-bt.png" width="760" height="230" alt="Окно Windows «Bluetooth и устройства»: переключатель Bluetooth включён. Имя компьютера на скриншоте скрыто." decoding="async">
+          <figcaption>Переключатель Bluetooth в положении «Вкл.». Надпись «Обнаруживаемый как…» может отличаться — это имя вашего компьютера.</figcaption>
+        </figure>
+        <h3>На телефоне</h3>
+        <figure class="figure figure--phone">
+          <img src="img/step-01-phone-bt.png" width="760" height="1634" alt="Полный экран приложения ZnakScan «Bluetooth-сканер»: Bluetooth включён, разрешения есть." decoding="async">
+          <figcaption>Полный экран «Bluetooth-сканер»: строка Bluetooth показывает «включён». Имя телефона у вас будет своё.</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>На ПК Bluetooth включён, и компьютер видит адаптер.</li>
+            <li>На телефоне в приложении строка «Bluetooth» показывает «включён».</li>
+            <li>Телефон и ПК находятся рядом.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>Пока не сопрягайте телефон вручную через системные настройки. Сначала включите видимость в приложении — так Windows увидит телефон в нужном режиме. Это шаг 3.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-2">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <span class="kicker">Шаг 2</span>
+            <h2>Откройте режим «Сканер для ПК (Bluetooth)»</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Откройте ZnakScan. На главном экране выберите <strong>«Сканер» → «Сканер для ПК (Bluetooth)»</strong>. В разных версиях пункт может называться «Bluetooth-сканер» или «Сканер для 1С» — выбирайте тот, где есть пометка SPP или «для ПК».</p>
+        </div>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-02-modes.png" width="760" height="1634" alt="Главный экран ZnakScan с выделенным режимом «Сканер для ПК (Bluetooth)»." decoding="async">
+          <figcaption>Выберите карточку «Сканер для ПК (Bluetooth)». У нас она обведена зелёным.</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Открылся экран «Bluetooth-сканер».</li>
+            <li>В блоке «Подключение» статус «Не запущен» или «Ожидание подключения».</li>
+            <li>Внизу виден блок «Параметры» и кнопка «Начать сканирование».</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Если открылся экран камеры, вернитесь назад и выберите именно режим «Сканер для ПК (Bluetooth)». Обычный «Сканер» сохраняет коды в приложении, но не отдаёт их в COM-порт.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-3">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <span class="kicker">Шаг 3</span>
+            <h2>Сделайте телефон видимым</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>На экране «Bluetooth-сканер» нажмите <strong>«Разрешить Bluetooth»</strong> и разрешите приложению поиск устройств рядом. Затем нажмите <strong>«Сделать видимым»</strong> и подтвердите системный запрос. Телефон будет виден Windows около 5 минут — этого хватает на сопряжение.</p>
+        </div>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-03-bt-screen.png" width="760" height="1634" alt="Экран «Bluetooth-сканер»: разрешения есть, кнопка «Сделать видимым» выделена." decoding="async">
+          <figcaption>Сначала «Разрешения» должны стать «есть», потом нажмите «Сделать видимым».</figcaption>
+        </figure>
+        <figure class="figure figure--phone">
+          <img src="img/step-03-permission.png" width="760" height="1634" alt="Системный запрос разрешения на видимость телефона для приложения ZnakScan." decoding="async">
+          <figcaption>Системный запрос: разрешите телефону быть видимым. Текст может быть на русском или английском.</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>В строке «Разрешения» стоит «есть».</li>
+            <li>Кнопка «Сделать видимым» нажата, система показывает отсчёт видимости.</li>
+            <li>Телефон не заблокирован и экран включён.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>«Сделать видимым» нужно только для первого сопряжения. В обычной работе достаточно запустить режим: телефон уже сопряжён, и Windows помнит его.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--danger">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Если не работает</span>
+            <p>Если система пишет «Видимость не включена», проверьте, что Bluetooth включён, и повторите. На некоторых телефонах видимость включается в системных настройках Bluetooth. Подробнее — в разделе <a href="#troubleshooting">«Если не работает»</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-4">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <span class="kicker">Шаг 4</span>
+            <h2>Сопрягите телефон с ПК</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>На компьютере откройте <strong>Параметры → Bluetooth и устройства → Добавить устройство → Bluetooth</strong>. В списке выберите телефон. Windows покажет код — такой же код должен появиться на телефоне. Подтвердите сопряжение на обоих устройствах.</p>
+        </div>
+
+        <figure class="figure--pc figure">
+          <div class="figure-scroll"><img src="img/step-04-win-add.png" width="760" height="410" alt="Окно Windows «Добавить устройство»: выбран пункт Bluetooth." decoding="async"></div>
+          <p class="figure-scroll-hint">На телефоне картинку можно прокрутить вбок.</p>
+          <figcaption>В окне «Добавить устройство» выберите «Bluetooth». Дальше Windows начнёт поиск телефона.</figcaption>
+        </figure>
+        <figure class="figure--pc figure figure--narrow">
+          <img src="img/step-04-win-paired.png" width="760" height="96" alt="Список устройств Windows: телефон X100 Ultra со статусом «Сопряжено»." decoding="async">
+          <figcaption>Пример: телефон уже в списке «Другие устройства» и сопряжён. У вас будет имя вашего телефона.</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Телефон появился в разделе «Другие устройства» со статусом «Сопряжено».</li>
+            <li>Windows создал для телефона COM-порт (обычно два: входящий и исходящий).</li>
+            <li>На телефоне больше не висит запрос сопряжения.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Если не работает</span>
+            <p>Если телефона нет в списке, вернитесь к шагу 3, снова нажмите «Сделать видимым» и подождите 10–20 секунд. Держите телефон рядом с ПК. Если не помогает — удалите старое сопряжение на телефоне и в Windows и попробуйте снова.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Окно подтверждения кода выглядит по-разному в Windows 10 и 11. Главное — код на ПК и телефоне должен совпадать. Не подтверждайте сопряжение, если код отличается.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-5">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div>
+            <span class="kicker">Шаг 5</span>
+            <h2>Узнайте COM-порт</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Теперь найдём номер порта. Откройте <strong>Параметры → Bluetooth и устройства → Дополнительные параметры Bluetooth → вкладка «COM-порты»</strong>. Найдите строку, где в колонке «Имя» есть ваш телефон, а в колонке «Направление» — <strong>«Исходящий»</strong>. Запишите номер: например, <kbd>COM3</kbd>.</p>
+        </div>
+
+        <figure class="figure--pc figure">
+          <div class="figure-scroll"><img src="img/step-05-com-ports.png" width="739" height="500" alt="Окно «Параметры Bluetooth», вкладка COM-порты: COM3 — исходящий порт для X100 Ultra." decoding="async"></div>
+          <p class="figure-scroll-hint">На телефоне картинку можно прокрутить вбок.</p>
+          <figcaption>Нужен именно «Исходящий» порт. В примере это COM3. У вас номер может быть другим.</figcaption>
+        </figure>
+
+        <p>Второй способ: откройте <strong>Диспетчер устройств → Порты (COM и LPT)</strong> и раскройте ветку. В примере видно два порта — <kbd>COM3</kbd> и <kbd>COM8</kbd>, и оба называются <strong>«Standard Serial over Bluetooth link»</strong>. В Диспетчере они выглядят одинаково: какой из них исходящий, смотрите в окне <strong>«Дополнительные параметры Bluetooth → COM-порты»</strong>.</p>
+
+        <figure class="figure--pc figure figure--narrow">
+          <img src="img/step-05-devmgmt.png" width="556" height="252" alt="Диспетчер устройств: раскрыта ветка «Порты (COM и LPT)», видны COM3 и COM8." decoding="async">
+          <figcaption>В примере COM3 — у вас номер может быть другим. Оба порта в Диспетчере называются одинаково; направление смотрите в «COM-порты».</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Вы нашли исходящий порт для своего телефона.</li>
+            <li>Вы записали его номер, например <kbd>COM3</kbd>.</li>
+            <li>Вы не перепутали его с «Входящим» портом.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>«Входящий» порт предназначен для обратного подключения и для сканера не подходит. В Диспетчере устройств направление не отображается: там оба порта называются одинаково. Смотрите направление в окне «COM-порты» и выбирайте «Исходящий».</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Номер может быть любым: COM3, COM8, COM10. Не предполагайте, что «всегда COM3»: в другой системе COM3 может быть входящим. Направление проверяйте в «COM-портах». Если вы пересопрягали телефон, номер мог измениться — проверьте снова.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--danger">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Если не работает</span>
+            <p>Если в списке нет вашего телефона или есть только «Входящий» порт, вернитесь к шагу 4 и сопрягите телефон заново. Подробнее — в разделе <a href="#troubleshooting">«Если не работает»</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-6">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">6</span>
+          <div>
+            <span class="kicker">Шаг 6</span>
+            <h2>Настройте приложение</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Вернитесь в приложение на шаге «Bluetooth-сканер». В блоке «Параметры отправки» установите:</p>
+          <ul>
+            <li><strong>Суффикс строки</strong> → <kbd>CR</kbd>.</li>
+            <li><strong>Что отправлять</strong> → <strong>«Полный код»</strong>.</li>
+            <li><strong>Префикс</strong> → <strong>нет</strong>.</li>
+          </ul>
+          <p>Затем нажмите <strong>«НАЧАТЬ СКАНИРОВАНИЕ»</strong>.</p>
+        </div>
+
+        <figure class="figure--phone figure">
+          <img src="img/step-06-settings.png" width="760" height="676" alt="Настройки приложения: 1 — суффикс CR, 2 — «Полный код», 3 — префикс «нет»." decoding="async">
+          <figcaption>1 — CR, 2 — «Полный код», 3 — префикс «нет». Зелёные рамки — выбор самого приложения; номера добавлены для наглядности.</figcaption>
+        </figure>
+        <figure class="figure figure--phone">
+          <img src="img/step-06-start.png" width="760" height="1634" alt="Экран Bluetooth-сканера с выделенной кнопкой «Начать сканирование»." decoding="async">
+          <figcaption>После настроек нажмите «Начать сканирование». Статус должен смениться на «Ожидание» или «Подключено».</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Внизу экрана видно: «CR · полный код · префикс нет».</li>
+            <li>Статус — «Ожидание подключения» или «Подключено».</li>
+            <li>Телефон готов отправлять коды в 1С.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>«Полный код» нужен, если 1С разбирает GS-разделители и криптохвост 91/92. «Только КИ» выбирайте только если ваша конфигурация принимает короткий идентификатор и сама не ждёт полный код маркировки.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>CR — это «Enter» в конце строки. Он говорит 1С, что код закончился. Если после первого теста курсор прыгает дважды, значит CR добавлен и в приложении, и в 1С. Уберите его из одного места.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-7">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">7</span>
+          <div>
+            <span class="kicker">Шаг 7</span>
+            <h2>Настройте 1С</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Откройте 1С. Название пути зависит от конфигурации: <strong>«Подключаемое оборудование»</strong>, <strong>«Сканеры штрихкода»</strong> или <strong>«Оборудование»</strong>. В «Управлении торговлей 11» удобно найти окно через поиск по строке «Подключаемое оборудование».</p>
+        </div>
+
+        <figure class="figure--1c figure">
+          <div class="figure-scroll"><img src="img/step-07-1c-equipment.png" width="760" height="224" alt="Окно 1С «Подключаемое оборудование»: группа «Сканеры штрихкода» и тестовый сканер." decoding="async"></div>
+          <p class="figure-scroll-hint">На телефоне картинку можно прокрутить вбок.</p>
+          <figcaption>Окно «Подключаемое оборудование» в демо-базе УТ 11. Имя рабочего места на скриншоте скрыто.</figcaption>
+        </figure>
+
+        <p>Нажмите <strong>«Подключить новое»</strong>. Выберите <strong>«Тип оборудования» → «Сканеры штрихкода»</strong>, затем <strong>«Драйвер оборудования» → «1С:Сканеры штрихкода (Native Api)»</strong>. Если такого драйвера нет, выберите <strong>«COM-сканер»</strong>.</p>
+
+        <figure class="figure--1c figure">
+          <div class="figure-scroll"><img src="img/step-07-1c-driver.png" width="760" height="195" alt="Окно 1С: в поле «Драйвер оборудования» выбран «1С:Сканеры штрихкода (Native Api)»." decoding="async"></div>
+          <p class="figure-scroll-hint">На телефоне картинку можно прокрутить вбок.</p>
+          <figcaption>Драйвер «1С:Сканеры штрихкода (Native Api)» — именно с «Native Api» в названии.</figcaption>
+        </figure>
+
+        <p>Откройте <strong>«Параметры подключения»</strong> и заполните поля:</p>
+        <ul>
+          <li><strong>Порт</strong> — ваш <kbd>COMx</kbd>, например <kbd>COM3</kbd>.</li>
+          <li><strong>Скорость</strong> — <kbd>9600</kbd>.</li>
+          <li><strong>Бит данных</strong> — <kbd>8</kbd>, <strong>Стоп бит</strong> — <kbd>1</kbd>, <strong>Четность</strong> — <kbd>Нет</kbd>. Это и есть 8N1.</li>
+          <li><strong>Суффикс</strong> — <kbd>13(CR)</kbd>.</li>
+          <li><strong>Тип выходных данных</strong> — <kbd>Base64</kbd>.</li>
+          <li><strong>Символ GS</strong> — <kbd>F12</kbd>.</li>
+        </ul>
+        <p>Сохраните настройки кнопкой <strong>«Записать и закрыть»</strong>.</p>
+
+        <figure class="figure--1c figure">
+          <div class="figure-scroll"><img src="img/step-07-1c-com.png" width="760" height="699" alt="Параметры драйвера 1С: порт COM3, скорость 9600, суффикс 13(CR), тип выходных данных Base64, символ GS F12." decoding="async"></div>
+          <p class="figure-scroll-hint">На телефоне картинку можно прокрутить вбок.</p>
+          <figcaption>Параметры COM-порта в 1С: COM3 · 9600 · 8N1 · 13(CR) · Base64 · F12.</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Сканер появился в списке с драйвером «1С:Сканеры штрихкода (Native Api)».</li>
+            <li>В параметрах стоит ваш COMx, 9600, 8N1 и суффикс CR.</li>
+            <li>Для NativeAPI выбраны Base64 и символ GS F12.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>Скриншоты сняты на демо-базе «Управление торговлей, редакция 11» (11.5.27.117). В других конфигурациях названия пунктов и вид окон могут отличаться. Не меняйте рабочую базу без резервной копии.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Если вы выбрали «COM-сканер» и полей Base64/GS нет — это нормально. Главное: COMx, 9600, 8N1 и CR. Кодировка UTF-8 подходит для кодов маркировки; если ваша 1С требует Windows-1251 для кириллицы, выберите её.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--danger">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Если не работает</span>
+            <p>Если 1С не видит сканер или «Тест подключения» не проходит, проверьте порт и закройте другие программы, которые могут его занимать. Подробнее — в разделе <a href="#troubleshooting">«Если не работает»</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-8">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">8</span>
+          <div>
+            <span class="kicker">Шаг 8</span>
+            <h2>Проверьте</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Откройте документ, в который нужно вводить коды. Нажмите кнопку ввода штрихкода — <strong>иконку сканера</strong> на панели (в примере она обведена красным). Откроется окно <strong>«Введите штрихкод»</strong>.</p>
+          <p>Поставьте курсор в поле и отсканируйте код с листа или этикетки. Если код появился в поле — нажмите <strong>«ОК»</strong>. Зелёная рамка на скриншоте показывает, куда именно придёт код со сканера.</p>
+        </div>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-08-demo-sheet.png" width="760" height="1189" alt="Демонстрационный лист с четырьмя DataMatrix-кодами и подписями «Товар 1–4»." decoding="async">
+          <figcaption>Пример листа с кодами для проверки. Это демонстрационные коды, не реальная маркировка.</figcaption>
+        </figure>
+        <figure class="figure--1c figure">
+          <div class="figure-scroll"><img src="img/step-08-1c-field.png" width="760" height="394" alt="Документ 1С с открытым окном «Введите штрихкод»; зелёной рамкой выделено поле ввода, красной — кнопка сканера." decoding="async"></div>
+          <p class="figure-scroll-hint">На телефоне картинку можно прокрутить вбок.</p>
+          <figcaption>В документе 1С нажмите иконку сканера — откроется окно «Введите штрихкод». Зелёная рамка — поле, куда придёт код. После проверки нажмите «ОК».</figcaption>
+        </figure>
+        <figure class="figure figure--phone">
+          <img src="img/step-08-connected.png" width="760" height="1633" alt="Экран телефона: статус «Подключено», 20 кодов отправлено. Код и имя ПК на скриншоте скрыты." decoding="async">
+          <figcaption>Телефон подключён и отправляет коды. На скриншоте код и имя компьютера скрыты.</figcaption>
+        </figure>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Код появился в окне «Введите штрихкод», после «ОК» — в документе.</li>
+            <li>Курсор перешёл дальше — сработал Enter/CR.</li>
+            <li>В приложении увеличился счётчик отправленных кодов.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>Для первой проверки используйте тестовый документ или копию базы. Не сканируйте реальные коды маркировки в рабочую базу, пока не убедитесь, что порт, суффикс и драйвер настроены правильно.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Если 1С открывает окно выбора номенклатуры вместо вставки кода — это нормально. Выберите товар и продолжайте. Поведение зависит от настроек конфигурации: в одном случае код вставляется в поле, в другом открывается подбор.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="troubleshooting">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Диагностика</span>
+            <h2>Если не работает</h2>
+          </div>
+        </div>
+
+        <p>Сначала проверьте три вещи: <strong>Bluetooth включён на обоих устройствах</strong>, <strong>телефон сопряжён</strong>, <strong>в 1С указан правильный исходящий COM-порт</strong>. В большинстве случаев проблема решается на этом уровне. Откройте нужный пункт ниже.</p>
+
+        <div class="faq">
+          <details>
+            <summary>Телефон не виден в Windows</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> В окне «Добавить устройство → Bluetooth» идёт поиск, но телефона в списке нет.</p>
+              <p><b>Причина.</b> Телефон не в режиме видимости, Bluetooth выключен, телефон уже подключён к другому ПК или адаптер ПК не видит устройства.</p>
+              <p><b>Что сделать.</b> Включите Bluetooth на обоих устройствах. В приложении нажмите «Сделать видимым» и разрешите видимость на 5 минут. Держите телефон рядом с ПК, не блокируйте экран. Удалите старое сопряжение на телефоне и в Windows. Перезапустите Bluetooth на ПК. Если адаптера нет — подключите USB-адаптер.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Нет COM-порта</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Во вкладке «COM-порты» пусто или есть только «Входящий» порт.</p>
+              <p><b>Причина.</b> Телефон не сопряжён, сопряжение создало только входящий порт, служба Bluetooth не работает или драйвер адаптера установлен не полностью.</p>
+              <p><b>Что сделать.</b> Удалите сопряжение и сопрягите телефон заново. Откройте вкладку «COM-порты» после сопряжения. Проверьте службу «Служба поддержки Bluetooth» в <code>services.msc</code>. В Диспетчере устройств посмотрите, нет ли неизвестных устройств. Обновите драйвер Bluetooth.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>1С не видит сканер</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Сканер есть в списке оборудования, но коды не приходят. «Тест подключения» не проходит.</p>
+              <p><b>Причина.</b> Неверный COM-порт, порт занят другой программой, выбран не тот драйвер или приложение не запущено в режиме сканера.</p>
+              <p><b>Что сделать.</b> Проверьте исходящий COMx. Закройте старые сеансы 1С, тестовые утилиты и другие программы, которые могут держать порт. Запустите режим в приложении. В 1С нажмите «Тест подключения». Если портов два — попробуйте второй. Убедитесь, что драйвер — «1С:Сканеры штрихкода (Native Api)» или «COM-сканер».</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Код вводится с лишними символами</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> В поле появляются лишние Enter, пробелы или код «разъезжается» на две строки.</p>
+              <p><b>Причина.</b> CR/LF задан одновременно в приложении и в 1С, заполнен префикс или не тот суффикс.</p>
+              <p><b>Что сделать.</b> В приложении: суффикс CR, префикс «нет». В 1С: суффикс 13(CR). Если курсор прыгает дважды — уберите CR из одного места. Не используйте CRLF, если программа не требует именно CRLF. Проверьте Caps Lock и раскладку — они не должны влиять на цифровой код, но могут мешать в некоторых полях.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Приходит только часть кода</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Код обрезается после GS-разделителя, нет криптохвоста 91/92 или 1С «не разбирает» маркировку.</p>
+              <p><b>Причина.</b> В приложении выбрано «Только КИ», драйвер 1С делит строку по GS или неверно указан тип выходных данных.</p>
+              <p><b>Что сделать.</b> Выберите «Полный код». Для NativeAPI установите тип выходных данных Base64 и символ GS F12. Проверьте, что в коде есть GS (0x1D) и хвост 91/92. Проверьте на демонстрационном коде. Если ваша конфигурация принимает только короткий код — используйте «Только КИ» осознанно.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Связь обрывается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> После нескольких кодов связь пропадает, приходится заново запускать режим или пересопрягать телефон.</p>
+              <p><b>Причина.</b> Телефон уходит в сон, Bluetooth экономит энергию, мешает расстояние или к порту подключилась другая программа.</p>
+              <p><b>Что сделать.</b> Держите приложение на экране и не блокируйте телефон. Отключите оптимизацию батареи для ZnakScan. Подойдите ближе к ПК. Закройте другие сканеры и программы, которые могут использовать SPP-порт. В 1С закройте и снова откройте оборудование. Если не помогает — пересопрягите телефон.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>1С зависает</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> 1С замирает при открытии порта или после сканирования.</p>
+              <p><b>Причина.</b> Конфликт COM-порта, драйвер ждёт данные, открыт модальный диалог или порт занят другой программой.</p>
+              <p><b>Что сделать.</b> Закройте 1С, остановите режим в приложении. Проверьте порт в Диспетчере устройств. Перезапустите службу Bluetooth. Попробуйте другой COM-порт. Сначала выполните «Тест подключения», потом открывайте документ. Обновите драйвер «1С:Сканеры штрихкода».</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Несколько сканеров или портов</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> В системе несколько COM-портов, и код уходит не туда. Или в 1С несколько сканеров, и непонятно, какой работает.</p>
+              <p><b>Причина.</b> Windows создал порты для нескольких телефонов, в 1С выбрано не то оборудование или перепутаны входящий и исходящий порты.</p>
+              <p><b>Что сделать.</b> Во вкладке «COM-порты» сопоставьте порт с именем телефона. Используйте только исходящий порт текущего телефона. Удалите старые сопряжения. В 1С создайте отдельную запись оборудования для каждого телефона/порта. Один телефон может быть подключён к одному ПК за раз.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="bridge">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Следующий уровень</span>
+            <h2>Когда нужен МОСТ</h2>
+          </div>
+        </div>
+
+        <p>Этот сценарий — простой ввод кодов в поле 1С. Он не умеет раздавать задания и забирать результаты. Если нужно больше, это уже МОСТ:</p>
+
+        <div class="bridge-card">
+          <h3>МОСТ нужен, если:</h3>
+          <ul>
+            <li>телефон должен получить из 1С список кодов, ячеек или товаров;</li>
+            <li>результаты сканирования должны вернуться в 1С автоматически;</li>
+            <li>работают несколько телефонов или несколько складов;</li>
+            <li>телефон находится вне офиса и не рядом с ПК;</li>
+            <li>нужны очереди, повторная отправка и централизованный контроль.</li>
+          </ul>
+          <p>Для простого ввода кодов МОСТ не нужен — не усложняйте.</p>
+          <a class="bridge-link" href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">
+            Перейти к описанию МОСТа
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Сначала доведите до стабильной работы простой Bluetooth-ввод. Если он закрывает задачу — МОСТ не нужен. Если появляются задания и несколько телефонов — возвращайтесь к этому разделу.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="checklist">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Финальная проверка</span>
+            <h2>Чек-лист</h2>
+          </div>
+        </div>
+
+        <p>Пройдите по пунктам перед первым рабочим сканированием. Галочки можно ставить прямо на странице.</p>
+
+        <ul class="checklist">
+          <li><label class="check-item"><input type="checkbox"><span>Bluetooth включён на ПК и на телефоне.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Телефон сопряжён с ПК и виден в «Других устройствах».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Найден <b>исходящий</b> COM-порт, номер записан.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>В приложении: суффикс CR, «Полный код», префикс «нет».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>В 1С: драйвер NativeAPI, COMx, 9600, 8N1, CR.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Для NativeAPI: Base64 и GS = F12.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Проверка выполнена в тестовом документе или копии базы.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Код появляется в поле, Enter переводит курсор дальше.</span></label></li>
+        </ul>
+
+        <div class="hero-actions print-hide">
+          <button class="btn btn-primary" type="button" data-print>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Печать / сохранить в PDF
+          </button>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Сохраните страницу в PDF и положите рядом с рабочим местом. Если что-то сбилось, откройте раздел «Если не работает» — там разобраны самые частые случаи.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="toc-desktop" aria-label="Оглавление">
+      <p class="toc-title">Содержание</p>
+      <ol class="toc-list">
+        <li><a href="#what-you-need"><span class="num">01</span>Что понадобится</a></li>
+        <li><a href="#how-it-works"><span class="num">02</span>Как это работает</a></li>
+        <li><a href="#step-1"><span class="num">03</span>Шаг 1. Включите Bluetooth</a></li>
+        <li><a href="#step-2"><span class="num">04</span>Шаг 2. Откройте режим</a></li>
+        <li><a href="#step-3"><span class="num">05</span>Шаг 3. Сделайте телефон видимым</a></li>
+        <li><a href="#step-4"><span class="num">06</span>Шаг 4. Сопрягите с ПК</a></li>
+        <li><a href="#step-5"><span class="num">07</span>Шаг 5. Узнайте COM-порт</a></li>
+        <li><a href="#step-6"><span class="num">08</span>Шаг 6. Настройте приложение</a></li>
+        <li><a href="#step-7"><span class="num">09</span>Шаг 7. Настройте 1С</a></li>
+        <li><a href="#step-8"><span class="num">10</span>Шаг 8. Проверьте</a></li>
+        <li><a href="#troubleshooting"><span class="num">11</span>Если не работает</a></li>
+        <li><a href="#bridge"><span class="num">12</span>Когда нужен МОСТ</a></li>
+        <li><a href="#checklist"><span class="num">13</span>Чек-лист</a></li>
+      </ol>
+      <p class="toc-note">Страница работает офлайн. Все картинки — локальные файлы.</p>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>ZnakScan · Bluetooth-сканер для 1С</strong>
+          <p>Инструкция для владельца склада, кладовщика или 1С-специалиста. Проверена на демо-базе «Управление торговлей, редакция 11» (11.5.27.117).</p>
+        </div>
+        <div class="footer-links" aria-label="Полезные ссылки">
+          <a href="#" class="stub" title="Ссылка-заглушка: страница приложения появится позже">Приложение ZnakScan</a>
+          <a href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">МОСТ</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: раздел поддержки появится позже">Поддержка</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Версия страницы 1.0 · 6 декабря 2026</span>
+        <span>Названия пунктов 1С могут отличаться в разных конфигурациях.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var printButtons = document.querySelectorAll('[data-print]');
+      var states = [];
+
+      for (var i = 0; i < printButtons.length; i++) {
+        printButtons[i].addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Ссылка «Открыть крупнее» у каждого скриншота.
+      var figures = document.querySelectorAll('.figure');
+      for (var f = 0; f < figures.length; f++) {
+        var img = figures[f].querySelector('img');
+        var caption = figures[f].querySelector('figcaption');
+        if (!img || !caption || caption.querySelector('.zoom-link')) {
+          continue;
+        }
+        var zoom = document.createElement('a');
+        zoom.className = 'zoom-link';
+        zoom.href = img.getAttribute('src');
+        zoom.target = '_blank';
+        zoom.rel = 'noopener';
+        zoom.textContent = 'Открыть крупнее';
+        caption.appendChild(document.createTextNode(' '));
+        caption.appendChild(zoom);
+      }
+
+      window.addEventListener('beforeprint', function () {
+        var details = document.querySelectorAll('details');
+        states = [];
+        for (var j = 0; j < details.length; j++) {
+          states.push(details[j].open);
+          details[j].open = true;
+        }
+      });
+
+      window.addEventListener('afterprint', function () {
+        var details = document.querySelectorAll('details');
+        for (var k = 0; k < details.length; k++) {
+          details[k].open = states[k] || false;
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

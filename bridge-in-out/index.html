@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пошаговая инструкция: как связать 1С и телефон с ZnakScan через МОСТ и папки In/Out. Установка, сопряжение по локальной сети, задание, сканирование и результат.">
+  <meta name="theme-color" content="#1F7A4D">
+  <title>МОСТ + папки In/Out — инструкция ZnakScan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7A4D'/%3E%3Cpath d='M9 17l4 4 10-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к инструкции</a>
+
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <small>ZnakScan · инструкция</small>
+          <span>МОСТ + папки In/Out</span>
+        </span>
+      </div>
+      <button class="btn btn-ghost print-hide" type="button" data-print>Печать / PDF</button>
+    </div>
+
+    <div class="hero-body">
+      <p class="eyebrow">Вариант 2 · через МОСТ</p>
+      <h1>Мост между 1С и телефоном</h1>
+      <p class="lede">1С или другая программа кладёт задание в папку <code>In</code>. МОСТ передаёт его на телефон по локальной сети, а результат возвращает в <code>Out</code>. Без COM-порта, Bluetooth и проводов.</p>
+
+      <div class="meta" aria-label="Параметры инструкции">
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          15–20 минут
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="12" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 15.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Windows 10/11 x64
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Android · ZnakScan
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5c4.5-4 11.5-4 16 0M7 12c3-2.7 7-2.7 10 0M10 15.5c1.3-1.2 2.7-1.2 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+          Одна локальная сеть
+        </span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#what-you-need">
+          Начать
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn-ghost" type="button" data-print>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Печать / сохранить в PDF
+        </button>
+      </div>
+
+      <div class="promise">
+        <span class="promise-icon" aria-hidden="true">✓</span>
+        <p>Один ПК может обслуживать несколько телефонов. Телефон может уйти в офлайн и дослать результат, когда связь вернётся.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main">
+      <details class="toc-mobile" id="toc-mobile">
+        <summary>Оглавление</summary>
+        <ol class="toc-list">
+          <li><a href="#what-you-need"><span class="num">01</span>Что понадобится</a></li>
+          <li><a href="#how-it-works"><span class="num">02</span>Как это работает</a></li>
+          <li><a href="#step-1"><span class="num">03</span>Шаг 1. Установите МОСТ</a></li>
+          <li><a href="#step-2"><span class="num">04</span>Шаг 2. Проверьте папки</a></li>
+          <li><a href="#step-3"><span class="num">05</span>Шаг 3. Сопрягите телефон</a></li>
+          <li><a href="#step-4"><span class="num">06</span>Шаг 4. Положите задание в In</a></li>
+          <li><a href="#step-5"><span class="num">07</span>Шаг 5. Возьмите задание</a></li>
+          <li><a href="#step-6"><span class="num">08</span>Шаг 6. Отсканируйте и отправьте</a></li>
+          <li><a href="#step-7"><span class="num">09</span>Шаг 7. Проверьте Out и Processed</a></li>
+          <li><a href="#troubleshooting"><span class="num">10</span>Если не работает</a></li>
+          <li><a href="#relay"><span class="num">11</span>Когда нужен relay</a></li>
+          <li><a href="#checklist"><span class="num">12</span>Чек-лист и ссылки</a></li>
+        </ol>
+      </details>
+
+      <!-- ================================================================ -->
+      <section class="section" id="what-you-need">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Подготовка</span>
+            <h2>Что понадобится</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Ничего покупать не нужно. Вот минимальный набор для первой проверки:</p>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="12" rx="1.6" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Windows 10 или 11 (x64)</b><span>Обычный рабочий ПК или ноутбук, на котором работает 1С.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>ZnakScan Bridge</b><span>Файл <code>ZnakScanBridge.exe</code> с GitHub Releases. Это и есть МОСТ.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Android-телефон с ZnakScan</b><span>Приложение уже установлено и открывается.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 8.5c4.5-4 11.5-4 16 0M7 12c3-2.7 7-2.7 10 0M10 15.5c1.3-1.2 2.7-1.2 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <div><b>Локальная сеть</b><span>Телефон и ПК должны быть в одной локальной сети. Wi-Fi — только частный случай; гостевая сеть и VPN часто мешают.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 19.5V8l5.5-3.5L17.5 8v11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 19.5v-5h5v5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>1С или другая программа</b><span>Та, что умеет писать задание в <code>In</code> и читать <code>Out</code>. Для первой проверки не обязательна.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>15–20 минут</b><span>И тестовое задание из двух кодов — чтобы проверить без риска.</span></div>
+          </li>
+        </ul>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Можно без 1С</span>
+            <p>Для первой проверки 1С не нужна. Достаточно вручную положить файл задания в <code>In</code> и посмотреть, что появится в <code>Out</code>. Так вы увидите весь цикл, ничего не меняя в учётной программе.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Важно</span>
+            <p>Не начинайте с рабочей базы в час пик. Настройка не меняет документы, но ошибка в папке или имени файла может запутать. Сделайте копию базы или используйте тестовый документ.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Схема</span>
+            <h2>Как это работает</h2>
+          </div>
+        </div>
+
+        <p>МОСТ — это небольшая программа на ПК. Она смотрит в папку <code>In</code>, отдаёт задания телефонам по локальной сети и складывает результаты в <code>Out</code>. 1С или другая программа просто пишет файл в <code>In</code> и читает файлы из <code>Out</code>.</p>
+
+        <p class="flow-label">Задание</p>
+        <div class="flow" role="img" aria-label="Схема: 1С пишет задание в In, МОСТ передаёт его на телефон по локальной сети">
+          <div class="flow-card">
+            <span class="flow-kicker">1 · 1С или программа</span>
+            <b>Пишет задание</b>
+            <span>Файл <code>task_...csv</code> в папку In</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>файл</span></div>
+          <div class="flow-card highlight">
+            <span class="flow-kicker">2 · In</span>
+            <b>Задание ждёт</b>
+            <span>Одно задание — один телефон</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>МОСТ</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">3 · МОСТ</span>
+            <b>Раздаёт по сети</b>
+            <span>Телефон забирает задание</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>сеть</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">4 · Телефон</span>
+            <b>Сканирует коды</b>
+            <span>Оператор работает в приложении</span>
+          </div>
+        </div>
+
+        <p class="flow-label">Результат</p>
+        <div class="flow flow--three" role="img" aria-label="Схема: телефон отправляет результат, МОСТ кладёт его в Out, 1С читает Out">
+          <div class="flow-card">
+            <span class="flow-kicker">5 · Телефон</span>
+            <b>Отправляет результат</b>
+            <span>Или досылает позже, если был офлайн</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>файл</span></div>
+          <div class="flow-card highlight">
+            <span class="flow-kicker">6 · Out</span>
+            <b>Появляется результат</b>
+            <span><code>result_...csv</code></span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>1С</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">7 · 1С или программа</span>
+            <b>Читает Out</b>
+            <span>Проводит документ по своим правилам</span>
+          </div>
+        </div>
+
+        <ul class="flow-note">
+          <li>Интернет не нужен</li>
+          <li>Один ПК — несколько телефонов</li>
+          <li>COM-порт не нужен</li>
+          <li>Офлайн-результат досылается</li>
+        </ul>
+
+        <h3>Что лежит в папках</h3>
+        <p>Папки — это и есть «договор» между 1С и МОСТом. Если 1С пишет не туда или читает не оттуда, обмен не работает. Никаких настроек портов и драйверов нет.</p>
+
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Папка</th>
+                <th>Кто пишет</th>
+                <th>Кто читает</th>
+                <th>Что внутри</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>In</code></td>
+                <td>1С, другая программа или вы вручную</td>
+                <td>МОСТ</td>
+                <td><code>task_...csv</code>, <code>accept_...csv</code>, <code>ship_...csv</code> — задания</td>
+              </tr>
+              <tr>
+                <td><code>Out</code></td>
+                <td>МОСТ</td>
+                <td>1С или другая программа</td>
+                <td><code>result_...csv</code> — результаты проверки и сбора</td>
+              </tr>
+              <tr>
+                <td><code>Processed</code></td>
+                <td>МОСТ</td>
+                <td>Никто, это архив</td>
+                <td>Задания после обработки. Повторно не выдаются.</td>
+              </tr>
+              <tr>
+                <td><code>In\rejected</code></td>
+                <td>МОСТ</td>
+                <td>Вы или 1С-специалист</td>
+                <td>Файлы, которые не удалось разобрать. Причина — в журнале МОСТа.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <figure class="figure figure--diagram">
+          <div class="figure-scroll">
+            <img src="img/scheme-bridge-pc-folders.png" width="1920" height="1080" alt="Схема: 1С пишет задание в In, МОСТ передаёт его на телефон, результат возвращается в Out и читается в 1С; обработанные задания уходят в Processed" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Схему можно прокрутить в сторону.</p>
+          <figcaption>Схема: 1С → <code>In</code> → МОСТ → телефон → <code>Out</code> → 1С. <code>Processed</code> — архив после обработки.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Простыми словами</span>
+            <p><code>In</code> — это «входящий лоток» с заданиями. <code>Out</code> — «лоток готовых результатов». <code>Processed</code> — полка, куда убирают задание после того, как результат уже получен, чтобы его случайно не выдали второй раз.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Один ПК — несколько телефонов</span>
+            <p>МОСТ может обслуживать несколько телефонов одновременно. Но одно задание забирает только один телефон. Если задание уже взято, на другом телефоне кнопки «Взять» не будет.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-1">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <span class="kicker">Шаг 1</span>
+            <h2>Установите МОСТ</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Скачайте <code>ZnakScanBridge.exe</code> с GitHub Releases. Это самодостаточный файл: отдельно ставить .NET или драйверы не нужно.</p>
+        </div>
+
+        <div class="bridge-card">
+          <h3>Скачать МОСТ</h3>
+          <ul>
+            <li>Релизы: <a href="https://github.com/ghsns/znakscan-bridge/releases" target="_blank" rel="noopener noreferrer">github.com/ghsns/znakscan-bridge/releases</a></li>
+            <li>Прямая ссылка на exe: <a href="https://github.com/ghsns/znakscan-bridge/releases/latest/download/ZnakScanBridge.exe" target="_blank" rel="noopener noreferrer">ZnakScanBridge.exe</a></li>
+          </ul>
+          <a class="bridge-link" href="https://github.com/ghsns/znakscan-bridge/releases/latest/download/ZnakScanBridge.exe" target="_blank" rel="noopener noreferrer">
+            Скачать ZnakScanBridge.exe
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <h3>Куда положить файл</h3>
+        <ol>
+          <li>Создайте папку <code>C:\ZnakScan\Bridge</code>.</li>
+          <li>Положите <code>ZnakScanBridge.exe</code> в эту папку.</li>
+          <li>Запустите exe двойным щелчком. Откроется окно «Модуль связи с телефоном».</li>
+        </ol>
+
+        <p>Не запускайте exe с рабочего стола или из «Загрузок». Иначе рядом с ним появятся служебные файлы, и вы можете случайно удалить их при уборке. Папка <code>C:\ZnakScan\Bridge</code> — спокойное постоянное место. Если на диске <code>C:</code> нет прав на создание папки, используйте другую постоянную папку на другом диске — главное, не рабочий стол.</p>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-01-folder.png" width="968" height="760" alt="Проводник: папка C:\ZnakScan\Bridge, в ней ZnakScanBridge.exe, папки In, Out и Processed" decoding="async">
+          <figcaption>Проводник: <code>ZnakScanBridge.exe</code> и папки <code>In</code>, <code>Out</code>, <code>Processed</code> в одной папке. Служебные <code>config.json</code> и <code>logs</code> на скриншоте не показаны. У вас путь может быть другим — главное, чтобы exe и папки лежали вместе.</figcaption>
+        </figure>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-01-bridge-window.png" width="1542" height="1037" alt="Окно МОСТ после запуска: статус Локально, вкладки подключения, очередь и настройки" decoding="async">
+          <figcaption>ПК: окно МОСТ после запуска. Справа вверху — статус <b>«Локально»</b>. Это значит, что МОСТ готов принимать телефоны по локальной сети.</figcaption>
+        </figure>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">SmartScreen</span>
+            <p>Windows может показать предупреждение SmartScreen для нового exe. Нажмите «Подробнее» → «Выполнить в любом случае», но только если скачали файл с <b>github.com/ghsns/znakscan-bridge</b>. Если ссылка другая — не запускайте.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li><code>ZnakScanBridge.exe</code> лежит в <code>C:\ZnakScan\Bridge</code>.</li>
+            <li>Окно МОСТ открылось, статус — «Локально».</li>
+            <li>Рядом с exe появились папки <code>In</code>, <code>Out</code> и <code>Processed</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-2">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <span class="kicker">Шаг 2</span>
+            <h2>Проверьте папки и режим</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Убедитесь, что МОСТ видит три папки и что они существуют на диске. Это самая важная проверка: если папки не совпадают, задание и результат будут «теряться».</p>
+        </div>
+
+        <p>В окне МОСТ откройте вкладку <b>«Настройки»</b> и найдите раздел <b>«Папки»</b>. Там должны быть строки <code>In:</code>, <code>Out:</code> и <code>Processed:</code>. Ниже, в разделе <b>«Папка данных»</b>, лежат служебные файлы МОСТа: <code>config.json</code>, <code>state.json</code> и <code>logs</code>.</p>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-02-settings-folders.png" width="1542" height="1037" alt="Окно МОСТ, вкладка Настройки, раздел Папки: In, Out, Processed" decoding="async">
+          <figcaption>ПК: вкладка «Настройки», раздел «Папки». Здесь видно, куда МОСТ пишет задания и результаты. Пути в демо заменены на <code>C:\ZnakScan\Bridge</code>.</figcaption>
+        </figure>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-02-settings-data.png" width="1542" height="329" alt="Окно МОСТ, раздел Папка данных с кнопкой Открыть папку" decoding="async">
+          <figcaption>ПК: раздел «Папка данных». Это не <code>In</code>/<code>Out</code>, а место для настроек и журналов МОСТа.</figcaption>
+        </figure>
+
+        <p>Теперь откройте эту же папку в Проводнике. Внутри должны быть <code>In</code>, <code>Out</code> и <code>Processed</code> — обычные папки, в которые можно зайти.</p>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-02-explorer-folders.png" width="968" height="760" alt="Проводник: папка C:\ZnakScan\Bridge с тремя папками In, Out, Processed" decoding="async">
+          <figcaption>Проводник: три рабочие папки рядом с exe. Если папки называются иначе или лежат в другом месте — проверьте пути в «Настройках» МОСТа.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Пути могут отличаться</span>
+            <p>Если вы выбрали другую папку для данных, пути будут другими. Это нормально. Важно, чтобы <code>In</code>, <code>Out</code> и <code>Processed</code> существовали и чтобы 1С писала и читала именно их.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Статус в окне МОСТ — «Локально».</li>
+            <li>В «Настройках» видны <code>In</code>, <code>Out</code>, <code>Processed</code> и «Папка данных».</li>
+            <li>В Проводнике эти три папки реально существуют.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-3">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <span class="kicker">Шаг 3</span>
+            <h2>Сопрягите телефон</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Телефон и ПК должны быть в одной <b>локальной сети</b>. Wi-Fi — только частный случай: подойдёт один роутер, коммутатор или точка доступа, к которой подключены оба устройства. На ПК откройте вкладку <b>«Подключение по локальной сети»</b> — там будет QR-код и 6-значный код.</p>
+        </div>
+
+        <h3>Какая сеть подойдёт</h3>
+        <p>В типичной офисной или домашней сети с маской <code>255.255.255.0</code> у устройств должны совпадать первые три числа IP-адреса:</p>
+        <ul>
+          <li>ПК <code>192.168.1.10</code>, телефон <code>192.168.1.25</code>, маска <code>255.255.255.0</code> — это одна сеть, телефон найдёт ПК.</li>
+          <li>ПК <code>192.168.1.x</code>, телефон <code>192.168.0.x</code> — это разные сети; телефон не найдёт ПК, даже если оба подключены к Wi-Fi.</li>
+        </ul>
+        <p>Wi-Fi-сеть — это только способ подключения. Важна именно локальная сеть: один роутер, коммутатор или точка доступа. Гостевая Wi-Fi-сеть часто изолирует клиентов друг от друга — для сопряжения она не подойдёт.</p>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Где посмотреть адреса</span>
+            <p><b>На ПК:</b> нажмите <kbd>Win</kbd> + <kbd>R</kbd>, введите <code>cmd</code>, в командной строке — <code>ipconfig</code>. Смотрите «IPv4-адрес» и «Маска подсети».<br><b>На телефоне:</b> «Настройки» → «Wi-Fi» → свойства текущей сети. Сравните первые три числа с адресом ПК.</p>
+          </div>
+        </div>
+
+        <h3>На телефоне</h3>
+        <ol>
+          <li>Откройте ZnakScan.</li>
+          <li>Нажмите шестерёнку <b>«Настройки»</b> в правом верхнем углу.</li>
+          <li>Выберите <b>«Связь с компьютером»</b> → <b>«Настроить»</b>.</li>
+          <li>На вкладке <b>«Локальная сеть»</b> нажмите <b>«Сканировать QR с компьютера»</b> (в уже настроенном приложении кнопка может называться <b>«Сканировать QR»</b>) и наведите камеру на QR с экрана ПК.</li>
+          <li>Если QR не читается или ПК не нашёлся сам — на экране сопряжения нажмите текстовую ссылку <b>«Ввести вручную»</b> под кнопкой <b>«Сканировать QR с компьютера»</b>, затем укажите адрес компьютера и 6-значный код с экрана ПК.</li>
+        </ol>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-03-pc-pair-close.png" width="1000" height="620" alt="Окно МОСТ, вкладка Подключение по локальной сети: QR-код и шестизначный код для телефона" decoding="async">
+          <figcaption>ПК: вкладка «Подключение по локальной сети». QR и код на картинке — <b>демонстрационные</b>, не для реального подключения. На вашем ПК будут свои.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-03-phone-connected.png" width="1080" height="2305" alt="Телефон: экран Связь с ПК, вкладка Локальная сеть, статус Подключено" decoding="async">
+          <figcaption>Телефон: экран «Связь с ПК». Статус <b>«Подключено»</b> означает, что телефон и ПК видят друг друга. Адрес скрыт, имя телефона заменено на демонстрационное.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-03-phone-manual-link.png" width="1080" height="2305" alt="Телефон: экран сопряжения, ссылка Ввести вручную обведена" decoding="async">
+          <figcaption>Телефон: экран сопряжения. Ссылка <b>«Ввести вручную»</b> находится под кнопкой «Сканировать QR с компьютера»; на скриншоте она обведена. Если телефон уже подключён, сначала нажмите «Отключить» или «Изменить».</figcaption>
+        </figure>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">QR одноразовый</span>
+            <p>QR действует 5 минут и меняется после каждого подключения. 6-значный код тоже обновляется. Не пересылайте фото QR коллегам: это фактически ключ к вашему ПК.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Если ПК не нашёлся сам</span>
+            <p>На экране сопряжения нажмите текстовую ссылку <b>«Ввести вручную»</b> под кнопкой <b>«Сканировать QR с компьютера»</b> и введите адрес из окна МОСТ (например, <code>192.168.1.50:8737</code>) и 6-значный код. Если телефон уже подключён — сначала нажмите «Отключить» или «Изменить». Адрес — не секрет, код — одноразовый.</p>
+          </div>
+        </div>
+
+        <p class="step-intro">В приложении на телефоне может быть написано «проверьте Wi-Fi» — это подсказка про локальную сеть, а не требование именно Wi-Fi.</p>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>На телефоне статус «Подключено».</li>
+            <li>На ПК в таблице устройств появилось имя телефона и активность «сейчас».</li>
+            <li>На ПК написано «Сопряжено: 1».</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-4">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <span class="kicker">Шаг 4</span>
+            <h2>Положите задание в In</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Задание — это обычный CSV-файл. Для первой проверки его можно создать вручную: Блокнот, заголовок и коды, сохранить в <code>In</code>.</p>
+        </div>
+
+        <h3>Самый простой файл</h3>
+        <p>Обязателен только столбец <code>code</code>: первая строка — заголовок, дальше по одному коду. Этого достаточно для первой проверки.</p>
+
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-title">In\task_priemka_01.csv</span>
+            <span class="sample-tag">демо</span>
+          </div>
+          <pre><code>code
+010460000000001721S00&#49;
+010460000000002421S00&#50;</code></pre>
+        </div>
+
+        <p>Если нужны названия, количество или ячейка, добавьте столбцы <code>name</code>, <code>qty</code>, <code>cell</code> — они необязательны. Разделитель — точка с запятой или запятая. Коды в примере — демонстрационные, не для производства.</p></p>
+
+        <ol>
+          <li>Создайте файл с именем <code>task_priemka_01.csv</code>.</li>
+          <li>Сохраните его в кодировке UTF-8.</li>
+          <li>Положите файл в корень папки <code>In</code>, не в подпапку.</li>
+          <li>Через несколько секунд задание появится в «Очереди» МОСТа и в списке на телефоне.</li>
+        </ol>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-04-explorer-in.png" width="968" height="760" alt="Проводник: папка In с файлом task_priemka_01.csv" decoding="async">
+          <figcaption>Проводник: файл задания в <code>In</code>. Имя начинается с <code>task_</code>, расширение — <code>.csv</code>. Файл лежит в корне папки.</figcaption>
+        </figure>
+
+        <h3>Правила имени файла</h3>
+        <p>МОСТ принимает только понятные префиксы: <code>task</code>, <code>accept_</code>, <code>ship_</code>, <code>invent_</code>, <code>returns_</code>, <code>collect</code> (и русские варианты <code>приемка_</code>, <code>отгрузка_</code>, <code>инвентаризация_</code>, <code>возвраты_</code>). Расширение — <code>.csv</code> или <code>.json</code>. Файл <code>задание.csv</code> или <code>result.csv</code> будет просто проигнорирован.</p>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Excel блокирует файл</span>
+            <p>Если файл открыт в Excel, рядом появляется временный <code>~$...</code>, а сам файл может быть занят. Закройте Excel перед тем, как положить задание в <code>In</code>.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Для 1С</span>
+            <p>1С пишет файл задания в <code>In</code> и читает <code>Out</code>. Полный формат и примеры — в README МОСТа на GitHub, в разделе про папки In/Out: <a href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">github.com/ghsns/znakscan-bridge</a>. Если в README формат описан не полностью — для первой проверки достаточно примера выше. Если 1С-специалист просит «другой формат», сначала сверьтесь с README и примерами в репозитории.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Файл лежит в <code>In</code> и не открыт в Excel.</li>
+            <li>В «Очереди» МОСТа появилось задание.</li>
+            <li>На телефоне в «Связь с ПК» появился пакет.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-5">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div>
+            <span class="kicker">Шаг 5</span>
+            <h2>Возьмите задание на телефоне</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>На телефоне откройте <b>«Связь с ПК»</b>. В разделе «Пакеты» появится файл задания. Нажмите <b>«Взять»</b> — задание скачается и откроется.</p>
+        </div>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-05-phone-list.png" width="1080" height="2305" alt="Телефон: список пакетов, файл task_priemka_01.csv и кнопка Взять" decoding="async">
+          <figcaption>Телефон: список пакетов. Кнопка «Взять» означает, что задание ещё свободно. После нажатия оно закрепится за этим телефоном.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-05-phone-task.png" width="1080" height="2305" alt="Телефон: задание открылось, 2 позиции и 2 штуки, кнопка Начать проверку" decoding="async">
+          <figcaption>Телефон: задание открылось. Видно, что в нём 2 позиции и 2 штуки. Дальше — «НАЧАТЬ ПРОВЕРКУ».</figcaption>
+        </figure>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-05-pc-queue.png" width="1542" height="1037" alt="Окно МОСТ, вкладка Очередь: одно задание ожидает" decoding="async">
+          <figcaption>ПК: вкладка «Очередь». Пока телефон не взял задание, оно «ожидает». Если задание уже взято, здесь видно, какой телефон его держит.</figcaption>
+        </figure>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Одно задание — один телефон</span>
+            <p>Если задание уже взял другой телефон, кнопки «Взять» не будет. Это защита от того, чтобы два кладовщика сканировали одно и то же. Если телефон завис — на ПК в «Очереди» выберите задание и нажмите <b>«Освободить»</b>. Если телефон потерян — не «Освободить», а <b>«Отозвать»</b> в «Подключении по локальной сети»; подробнее ниже.</p>
+          </div>
+        </div>
+
+        <h3 id="lost-phone">Если телефон потерялся</h3>
+        <p>Команды находятся на разных вкладках: <b>«Освободить»</b> — в «Очереди», <b>«Отозвать»</b> — в «Подключении по локальной сети».</p>
+
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Команда</th>
+                <th>Где</th>
+                <th>Что делает</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Освободить</b></td>
+                <td>«Очередь» → выбрать задание</td>
+                <td>Возвращает задание в пул. Телефон <b>не блокируется</b>.</td>
+              </tr>
+              <tr>
+                <td><b>Отозвать</b></td>
+                <td>«Подключение по локальной сети» → список устройств → выбрать телефон</td>
+                <td>Блокирует устройство и освобождает его задания. Телефон не сможет отправить результат.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-05-pc-revoke.png" width="1480" height="730" alt="ПК: вкладка Подключение по локальной сети, список устройств и кнопка Отозвать" decoding="async">
+          <figcaption>ПК: вкладка «Подключение по локальной сети». Выберите телефон в списке и нажмите <b>«Отозвать»</b>; рядом — «Отозвать все». QR и код на картинке демонстрационные.</figcaption>
+        </figure>
+
+        <p><b>Что будет, если потерянный телефон вернётся и отправит результат:</b></p>
+        <ul>
+          <li>Если задание ещё не выполнено и не подтверждено — МОСТ может принять результат и записать его в <code>Out</code>, даже если задание уже взял другой телефон. Возможны два результата.</li>
+          <li>Если задание уже перемещено в <code>Processed</code> или подтверждено — МОСТ ответит <code>409 already_done</code>, результат не сохранится.</li>
+          <li>Если оба телефона пришлют разные результаты до подтверждения — в <code>Out</code> могут появиться два файла. Сравните <code># task</code> / <code># doc</code> и удалите лишний.</li>
+        </ul>
+        <p><b>Отзыв делается не в «Очереди», а на вкладке «Подключение по локальной сети».</b></p>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Безопаснее для потерянного телефона</span>
+            <p>Нажмите <b>«Отозвать»</b> в списке устройств («Подключение по локальной сети»). Отзыв освобождает задания и блокирует телефон, поэтому он не сможет отправить результат. <b>«Освободить»</b> — для зависшего телефона, который вы хотите вернуть в работу; после возврата не отправляйте старую задачу.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Задание открылось на телефоне.</li>
+            <li>На ПК в «Очереди» оно отмечено как взятое этим телефоном.</li>
+            <li>На другом телефоне кнопки «Взять» для него уже нет.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-6">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">6</span>
+          <div>
+            <span class="kicker">Шаг 6</span>
+            <h2>Отсканируйте и отправьте результат</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>Наведите камеру на коды. Приложение отмечает найденные, считает дубли и показывает, чего не хватает. Когда закончили — нажмите <b>«Завершить проверку»</b>.</p>
+        </div>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-06-phone-scan.png" width="1080" height="2305" alt="Телефон: экран проверки, найден 1 код из 2, зелёная рамка вокруг DataMatrix" decoding="async">
+          <figcaption>Телефон: сканирование. Один код уже найден, второй в демо-кадр не попал — поэтому внизу «не хватает 1». В рабочем задании сканируйте все коды.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <img src="img/step-06-phone-result.png" width="1080" height="2305" alt="Телефон: результат проверки, найдено 1 из 2, не хватает 1, результат отправлен на ПК" decoding="async">
+          <figcaption>Телефон: результат проверки. Внизу — <b>«Результат отправлен на ПК»</b>. Коды в демо сокращены, чтобы не показывать полные строки.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone figure--narrow">
+          <img src="img/step-06-phone-sent.png" width="1080" height="500" alt="Телефон: кнопка Отправить ещё раз на ПК и строка Результат отправлен на ПК" decoding="async">
+          <figcaption>Телефон: если связь пропала, результат останется на телефоне. Кнопка <b>«Отправить ещё раз на ПК»</b> отправит его позже.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Офлайн</span>
+            <p>Телефон может сканировать без локальной сети, если задание уже взято. Результат сохранится на телефоне и уйдёт на ПК, когда связь вернётся. Главное — не удалять задание на телефоне до отправки.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>Приложение показало «найдено», «не хватает» и «лишние».</li>
+            <li>На телефоне появилась строка «Результат отправлен на ПК».</li>
+            <li>На ПК в «Очереди» задание больше не «в работе».</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-7">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">7</span>
+          <div>
+            <span class="kicker">Шаг 7</span>
+            <h2>Проверьте Out и Processed</h2>
+          </div>
+        </div>
+
+        <div class="step-intro">
+          <p>После отправки в <code>Out</code> появляется файл результата, а задание переезжает в <code>Processed</code>. Это значит, что цикл замкнулся.</p>
+        </div>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-07-explorer-out.png" width="968" height="760" alt="Проводник: папка Out с файлом result_task_priemka_01.csv" decoding="async">
+          <figcaption>Проводник: в <code>Out</code> появился <code>result_task_priemka_01.csv</code>. Имя начинается с <code>result_</code> — это результат, а не задание.</figcaption>
+        </figure>
+
+        <figure class="figure figure--explorer">
+          <img src="img/step-07-explorer-processed.png" width="968" height="760" alt="Проводник: папка Processed с файлом task_priemka_01.csv" decoding="async">
+          <figcaption>Проводник: то же задание теперь в <code>Processed</code>. Оно остаётся для истории и больше не выдаётся телефонам.</figcaption>
+        </figure>
+
+        <h3>Что внутри результата</h3>
+        <p>Первые строки с <code>#</code> — это итоги: сколько требовалось, сколько отсканировано, сколько совпало и сколько не хватает. Ниже — таблица по каждому коду.</p>
+
+        <div class="sample">
+          <div class="sample-head">
+            <span class="sample-title">Out\result_task_priemka_01.csv</span>
+            <span class="sample-tag">демо</span>
+          </div>
+          <pre><code># task;task_priemka_01.csv
+# required;2
+# scanned;1
+# matched;1
+# missing;1
+code;name;gtin;cell;required;found;status
+0104…S001;Демо-товар А;...;A-01;1;0;не найден
+0104…S002;Демо-товар Б;...;B-07;1;1;OK</code></pre>
+        </div>
+
+        <p><code>required</code> — сколько нужно по заданию, <code>found</code> — сколько нашли, <code>status</code> — «OK», «не найден» или «лишний». Полные коды в примере сокращены: в реальном файле они будут целиком.</p>
+
+        <figure class="figure figure--pc">
+          <img src="img/step-07-pc-queue.png" width="1542" height="1037" alt="Окно МОСТ, вкладка Очередь: 0 ожидают, 0 в работе, 1 обработано сегодня" decoding="async">
+          <figcaption>ПК: очередь после обработки. «Ожидают: 0 · в работе: 0 · обработано сегодня: 1» — задание прошло цикл.</figcaption>
+        </figure>
+
+        <h3>Как результат забирает 1С</h3>
+        <p>Если 1С умеет читать <code>Out</code>, она забирает <code>result_*.csv</code> по своему расписанию и проводит документ. МОСТ не переносит результат из <code>Out</code> автоматически: файл забирает 1С или ваша программа. Старые результаты можно чистить вручную или по сроку хранения в настройках. Если 1С не читает <code>Out</code>, результат просто останется лежать — это не ошибка МОСТа.</p>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не удаляйте In и Out вручную</span>
+            <p>Если удалить папку <code>In</code> или <code>Out</code>, МОСТ не сможет обмениваться заданиями. Если нужно почистить — используйте «Настройки» → «Архив обработанных» или удаляйте только старые файлы внутри папок.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="check" aria-hidden="true">✓</span>Что должно получиться</div>
+          <ul>
+            <li>В <code>Out</code> есть <code>result_*.csv</code>.</li>
+            <li>В <code>Processed</code> лежит исходное задание.</li>
+            <li>В «Очереди» МОСТа счётчик «обработано сегодня» увеличился.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="troubleshooting">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Разбор проблем</span>
+            <h2>Если не работает</h2>
+          </div>
+        </div>
+
+        <p>Начните с самого простого: МОСТ запущен, статус «Локально», телефон в той же локальной сети. В 80% случаев этого достаточно.</p>
+
+        <div class="faq">
+          <details>
+            <summary>Телефон не видит ПК</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> На телефоне пусто: «Компьютер не найден» или список пакетов не появляется.</p>
+              <p><b>Причина.</b> Телефон и ПК в разных сетях, гостевая Wi-Fi с изоляцией клиентов, включён VPN, брандмауэр блокирует МОСТ или МОСТ слушает только этот ПК. Адреса могут быть из разных диапазонов: например, ПК <code>192.168.1.x</code>, телефон <code>192.168.0.x</code>.</p>
+              <p><b>Что сделать.</b> Подключите оба устройства к одной локальной сети (не «Гость»). На ПК проверьте <code>ipconfig</code>: «IPv4-адрес» и «Маска подсети». На телефоне откройте «Wi-Fi» → свойства сети и сравните первые три числа. Выключите VPN на телефоне и ПК. Проверьте, что в окне МОСТ статус «Локально», а не «Только этот ПК». Разрешите МОСТ в брандмауэре для частной сети. Если не помогло — на экране сопряжения нажмите текстовую ссылку «Ввести вручную» и введите адрес с экрана ПК и 6-значный код.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>МОСТ не запущен / порт занят</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Телефон не подключается, окно МОСТ не открывается или в журнале ошибка про <code>8737</code>.</p>
+              <p><b>Причина.</b> Exe закрыт, свёрнут в трей, запущен второй экземпляр или порт 8737 занят другой программой.</p>
+              <p><b>Что сделать.</b> Проверьте значок МОСТа в трее. Закройте второй экземпляр. Перезапустите МОСТ. Если порт занят другой программой, перезагрузите ПК или обратитесь к 1С-специалисту — не меняйте порт наугад.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Брандмауэр блокирует</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> ПК и телефон в одной сети, но телефон не подключается. В окне МОСТ статус «Только этот ПК».</p>
+              <p><b>Причина.</b> Windows Firewall не пропускает входящие подключения к <code>ZnakScanBridge.exe</code>, порт 8737 или UDP 8738. Сеть помечена как «Общественная».</p>
+              <p><b>Что сделать.</b> В брандмауэре Windows разрешите <code>ZnakScanBridge.exe</code> для частных сетей. Переключите сеть на «Частная». Не отключайте брандмауэр полностью. Если в МОСТе есть кнопка «Разрешить сетевой доступ» — нажмите её один раз.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Телефон в другой сети / гостевой Wi-Fi</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Телефон «не видит» ПК, хотя оба подключены к Wi-Fi. Иногда работает, иногда нет.</p>
+              <p><b>Причина.</b> Гостевая сеть изолирует клиентов, телефон на мобильном интернете, VPN, разные диапазоны адресов (<code>192.168.1.x</code> и <code>192.168.0.x</code>) или отдельная подсеть у точки доступа.</p>
+              <p><b>Что сделать.</b> Подключите телефон к основной локальной сети, где стоит ПК. Сравните первые три числа IP-адресов. Выключите мобильный интернет и VPN на время проверки. Если в офисе несколько точек доступа, попробуйте ту же, что и ПК. Гостевую Wi-Fi-сеть не используйте.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Задание не появляется в списке</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Файл лежит в <code>In</code>, но в «Очереди» и на телефоне пусто.</p>
+              <p><b>Причина.</b> Неверный префикс или расширение, файл в подпапке, файл занят Excel, ошибка в CSV или задание уже взято другим телефоном.</p>
+              <p><b>Что сделать.</b> Назовите файл <code>task_...csv</code> или <code>accept_...csv</code>. Закройте Excel. Проверьте, что файл лежит в корне <code>In</code>. Посмотрите <code>In\rejected</code> и вкладку «Операции» в МОСТе. Нажмите «Обновить» в «Очереди».</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Результат не возвращается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> На телефоне проверка закончена, но в <code>Out</code> ничего нет.</p>
+              <p><b>Причина.</b> Телефон потерял связь с локальной сетью, МОСТ закрыт, результат ушёл на другой ПК или задание не было взято этим телефоном.</p>
+              <p><b>Что сделать.</b> Посмотрите на телефоне строку «Результат отправлен на ПК». Если её нет — нажмите «Отправить ещё раз на ПК». Проверьте, что телефон в той же сети и МОСТ запущен. В «Очереди» на ПК посмотрите, за каким телефоном закреплено задание.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Файл в In не подхватывается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Файл лежит в папке, но МОСТ его «не замечает».</p>
+              <p><b>Причина.</b> Неверный префикс (<code>задание.csv</code>), расширение не <code>.csv</code>/<code>.json</code>, файл в подпапке, открыт в Excel, неправильная кодировка или нет столбца <code>code</code>.</p>
+              <p><b>Что сделать.</b> Переименуйте в <code>task_...csv</code>. Сохраните в UTF-8. Первая строка — <code>code</code> (или <code>code;name;qty</code>). Разделитель — <code>;</code> или <code>,</code>. Закройте Excel. Проверьте <code>In\rejected</code> и журнал МОСТа.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Задание «зависло» / уже взято</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> На телефоне нет кнопки «Взять», задание отмечено как взятое, но работа не идёт.</p>
+              <p><b>Причина.</b> Задание взял другой телефон, телефон потерял связь или оператор закрыл приложение.</p>
+              <p><b>Что сделать.</b> Если телефон завис — на ПК откройте «Очередь», выберите задание и нажмите «Освободить», затем обновите список на телефоне. Если телефон потерян — не в «Очереди», а в «Подключении по локальной сети» нажмите <b>«Отозвать»</b>: это блокирует устройство и освобождает его задания. После этого задание можно взять снова. Если потерянный телефон вернулся — не отправляйте старую задачу; проверьте <code>Out</code> на два результата.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Телефон потерялся / вернулся</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Телефон потерян, задание нужно передать другому сотруднику. Или потерянный телефон вернулся и пытается отправить старый результат.</p>
+              <p><b>Причина.</b> «Освободить» снимает захват, но не блокирует старый телефон. «Отозвать» блокирует устройство и освобождает его задания; эта кнопка находится на вкладке «Подключение по локальной сети», а не в «Очереди».</p>
+              <p><b>Что сделать.</b> Отзыв делается не в «Очереди», а на вкладке <b>«Подключение по локальной сети»</b>: выберите телефон в списке и нажмите <b>«Отозвать»</b>. Если телефон завис — «Очередь» → <b>«Освободить»</b>. Если потерянный телефон вернулся: не отправляйте старую задачу; проверьте <code>Out</code> на два файла; сравните <code># task</code> / <code># doc</code> и удалите лишний. Если задание уже в <code>Processed</code>, МОСТ ответит <code>409 already_done</code> и результат не сохранится. Подробнее — в шаге 5, раздел «Если телефон потерялся».</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>QR не сканируется</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Камера наводится на QR, но телефон не подключается.</p>
+              <p><b>Причина.</b> Блики, слишком далеко, QR устарел, камера без разрешения или экран ПК слишком тусклый.</p>
+              <p><b>Что сделать.</b> Подойдите ближе, уберите блики, добавьте яркость экрана. Проверьте разрешение камеры. Если QR всё равно не читается — на экране сопряжения нажмите текстовую ссылку <b>«Ввести вручную»</b> под кнопкой <b>«Сканировать QR с компьютера»</b> и введите 6-значный код. Если телефон уже подключён, сначала нажмите «Отключить» или «Изменить». QR живёт 5 минут, при необходимости обновите его на ПК.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Processed / Out не обновляются</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Результат отправлен, но файлов в папках нет.</p>
+              <p><b>Причина.</b> Открыта другая папка, Проводник не обновился, 1С уже забрала и удалила файл, или результат не дошёл.</p>
+              <p><b>Что сделать.</b> Нажмите F5 в Проводнике. Сверьте пути в «Настройках» МОСТа. Посмотрите «Очередь»: если «обработано сегодня» растёт, файл уже создан. Проверьте, не забирает ли 1С файлы из <code>Out</code> сразу. Если результат не отправлен — на телефоне «Отправить ещё раз на ПК».</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="relay">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Следующий уровень</span>
+            <h2>Когда нужен relay</h2>
+          </div>
+        </div>
+
+        <p>Локальный режим работает, пока телефон и ПК в одной локальной сети. Если телефон уезжает на другой объект или должен работать через интернет, нужен <b>relay</b> — связь через интернет-сервер.</p>
+
+        <div class="bridge-card">
+          <h3>Relay нужен, если:</h3>
+          <ul>
+            <li>телефон находится вне офиса и не рядом с ПК;</li>
+            <li>у вас несколько объектов или складов;</li>
+            <li>нужно работать через мобильный интернет;</li>
+            <li>ПК и телефон не могут быть в одной локальной сети.</li>
+          </ul>
+          <p>Relay — это исходящее HTTPS-соединение. Порты наружу открывать не нужно. В этой инструкции relay не настраивается: сначала доведите до стабильной работы локальный режим.</p>
+          <a class="bridge-link" href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">
+            Описание МОСТа и relay на GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Не усложняйте</span>
+            <p>Если телефон и ПК стоят в одном офисе, relay не нужен. Локальный режим проще, быстрее и не зависит от интернета.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="checklist">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Финальная проверка</span>
+            <h2>Чек-лист и ссылки</h2>
+          </div>
+        </div>
+
+        <p>Пройдите по пунктам перед первым рабочим сканированием. Галочки можно ставить прямо на странице.</p>
+
+        <ul class="checklist">
+          <li><label class="check-item"><input type="checkbox"><span>МОСТ скачан с GitHub и лежит в <code>C:\ZnakScan\Bridge</code>.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Окно МОСТ открыто, статус — «Локально».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Папки <code>In</code>, <code>Out</code>, <code>Processed</code> существуют и совпадают с настройками.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Телефон и ПК в одной локальной сети, адреса из одного диапазона; без гостевой сети и VPN.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Телефон сопряжён, на нём статус «Подключено».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Задание лежит в <code>In</code> с именем <code>task_...csv</code> и не открыто в Excel.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Задание взято одним телефоном, на других кнопки «Взять» нет.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Коды отсканированы, результат отправлен на ПК.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>В <code>Out</code> появился <code>result_*.csv</code>, задание ушло в <code>Processed</code>.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>1С или другая программа читает <code>Out</code> (если используется).</span></label></li>
+        </ul>
+
+        <div class="link-grid">
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">
+            <b>МОСТ на GitHub</b>
+            <span>Описание, документация и формат файлов.</span>
+            <span class="ext">github.com/ghsns/znakscan-bridge</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge/releases" target="_blank" rel="noopener noreferrer">
+            <b>Все релизы</b>
+            <span>История версий и файлы для скачивания.</span>
+            <span class="ext">github.com/ghsns/znakscan-bridge/releases</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge/releases/latest/download/ZnakScanBridge.exe" target="_blank" rel="noopener noreferrer">
+            <b>Скачать exe напрямую</b>
+            <span>Последняя версия <code>ZnakScanBridge.exe</code>.</span>
+            <span class="ext">latest/download/ZnakScanBridge.exe</span>
+          </a>
+          <a class="link-card" href="#" title="Ссылка-заглушка: страница приложения в RuStore появится позже">
+            <b>Приложение в RuStore</b>
+            <span>Ссылка на страницу приложения появится позже.</span>
+            <span class="ext">скоро</span>
+          </a>
+          <a class="link-card" href="#" title="Ссылка-заглушка: контакты поддержки появятся позже">
+            <b>Поддержка</b>
+            <span>Контакты поддержки появятся позже. Пока — раздел «Если не работает».</span>
+            <span class="ext">скоро</span>
+          </a>
+        </div>
+
+        <div class="hero-actions print-hide">
+          <button class="btn btn-primary" type="button" data-print>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Печать / сохранить в PDF
+          </button>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Сохраните страницу в PDF и положите рядом с рабочим местом. Если что-то сбилось, откройте раздел «Если не работает» — там разобраны самые частые случаи.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="toc-desktop" aria-label="Оглавление">
+      <p class="toc-title">Содержание</p>
+      <ol class="toc-list">
+        <li><a href="#what-you-need"><span class="num">01</span>Что понадобится</a></li>
+        <li><a href="#how-it-works"><span class="num">02</span>Как это работает</a></li>
+        <li><a href="#step-1"><span class="num">03</span>Шаг 1. Установите МОСТ</a></li>
+        <li><a href="#step-2"><span class="num">04</span>Шаг 2. Проверьте папки</a></li>
+        <li><a href="#step-3"><span class="num">05</span>Шаг 3. Сопрягите телефон</a></li>
+        <li><a href="#step-4"><span class="num">06</span>Шаг 4. Положите задание в In</a></li>
+        <li><a href="#step-5"><span class="num">07</span>Шаг 5. Возьмите задание</a></li>
+        <li><a href="#step-6"><span class="num">08</span>Шаг 6. Отсканируйте и отправьте</a></li>
+        <li><a href="#step-7"><span class="num">09</span>Шаг 7. Проверьте Out и Processed</a></li>
+        <li><a href="#troubleshooting"><span class="num">10</span>Если не работает</a></li>
+        <li><a href="#relay"><span class="num">11</span>Когда нужен relay</a></li>
+        <li><a href="#checklist"><span class="num">12</span>Чек-лист и ссылки</a></li>
+      </ol>
+      <p class="toc-note">Страница работает офлайн. Все картинки — локальные файлы.</p>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>ZnakScan · МОСТ + папки In/Out</strong>
+          <p>Инструкция для владельца склада, кладовщика или 1С-специалиста. Показывает локальный режим: ПК и телефон в одной локальной сети, обмен через папки.</p>
+        </div>
+        <div class="footer-links" aria-label="Полезные ссылки">
+          <a href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">МОСТ</a>
+          <a href="https://github.com/ghsns/znakscan-bridge/releases" target="_blank" rel="noopener noreferrer">Релизы</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: страница приложения появится позже">Приложение ZnakScan</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: раздел поддержки появится позже">Поддержка</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Версия страницы 1.0 · 6 декабря 2026</span>
+        <span>Названия пунктов могут отличаться. Демо-коды и QR не предназначены для реального подключения.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var printButtons = document.querySelectorAll('[data-print]');
+      var states = [];
+
+      for (var i = 0; i < printButtons.length; i++) {
+        printButtons[i].addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Ссылка «Открыть крупнее» у каждого скриншота.
+      var figures = document.querySelectorAll('.figure');
+      for (var f = 0; f < figures.length; f++) {
+        var img = figures[f].querySelector('img');
+        var caption = figures[f].querySelector('figcaption');
+        if (!img || !caption || caption.querySelector('.zoom-link')) {
+          continue;
+        }
+        var zoom = document.createElement('a');
+        zoom.className = 'zoom-link';
+        zoom.href = img.getAttribute('src');
+        zoom.target = '_blank';
+        zoom.rel = 'noopener';
+        zoom.textContent = 'Открыть крупнее';
+        caption.appendChild(document.createTextNode(' '));
+        caption.appendChild(zoom);
+      }
+
+      window.addEventListener('beforeprint', function () {
+        var details = document.querySelectorAll('details');
+        states = [];
+        for (var j = 0; j < details.length; j++) {
+          states.push(details[j].open);
+          details[j].open = true;
+        }
+      });
+
+      window.addEventListener('afterprint', function () {
+        var details = document.querySelectorAll('details');
+        for (var k = 0; k < details.length; k++) {
+          details[k].open = states[k] || false;
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

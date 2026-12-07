@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пошаговая инструкция: когда локальной сети мало и как подключить телефон к МОСТу через relay. Сессия, QR и код, SAS-сверка, задание, результат, ограничения и безопасность.">
+  <meta name="theme-color" content="#1F7A4D">
+  <title>Relay: когда телефон далеко от ПК — инструкция ZnakScan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7A4D'/%3E%3Cpath d='M9 17l4 4 10-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к инструкции</a>
+
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <small>ZnakScan · инструкция</small>
+          <span>Relay: телефон далеко от ПК</span>
+        </span>
+      </div>
+      <button class="btn btn-ghost print-hide" type="button" data-print>Печать / PDF</button>
+    </div>
+
+    <div class="hero-body">
+      <p class="eyebrow">Вариант 3 · через relay</p>
+      <h1>Следующий уровень: когда нужен relay</h1>
+      <p class="lede">Телефон уезжает с кладовщиком на другой объект, а ПК с МОСТом остаётся в офисе? Локальная сеть здесь уже не поможет. Relay передаёт задания и результаты через интернет — по исходящему HTTPS, без входящих портов и настройки роутера.</p>
+
+      <div class="meta" aria-label="Параметры инструкции">
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          20–25 минут
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="12" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 15.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Windows 10/11 x64
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Android · ZnakScan
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5c4.5-4 11.5-4 16 0M7 12c3-2.7 7-2.7 10 0M10 15.5c1.3-1.2 2.7-1.2 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+          Интернет на ПК и телефоне
+        </span>
+        <span class="meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Средняя сложность
+        </span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#when">
+          Начать
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn-ghost" type="button" data-print>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Печать / сохранить в PDF
+        </button>
+      </div>
+
+      <div class="promise">
+        <span class="promise-icon" aria-hidden="true">✓</span>
+        <p><b>Relay не отменяет ПК.</b> Он должен быть включён, а МОСТ — запущен. Если ПК выключен, телефон может показывать «Подключено», но новые задания не придут.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main">
+      <details class="toc-mobile" id="toc-mobile">
+        <summary>Оглавление</summary>
+        <ol class="toc-list">
+          <li><a href="#when"><span class="num">01</span>Когда локальной сети уже мало</a></li>
+          <li><a href="#what-you-need"><span class="num">02</span>Что понадобится</a></li>
+          <li><a href="#how-it-works"><span class="num">03</span>Как это работает</a></li>
+          <li><a href="#step-1"><span class="num">04</span>Шаг 1. Включите интернет-режим на ПК</a></li>
+          <li><a href="#step-2"><span class="num">05</span>Шаг 2. Подключите телефон</a></li>
+          <li><a href="#step-3"><span class="num">06</span>Шаг 3. Задание и результат</a></li>
+          <li><a href="#step-4"><span class="num">07</span>Шаг 4. Проверьте, что ПК забрал результат</a></li>
+          <li><a href="#troubleshooting"><span class="num">08</span>Если не работает</a></li>
+          <li><a href="#security"><span class="num">09</span>Безопасность и ограничения</a></li>
+          <li><a href="#compare"><span class="num">10</span>Что выбрать: локально или relay</a></li>
+          <li><a href="#checklist"><span class="num">11</span>Чек-лист и ссылки</a></li>
+        </ol>
+      </details>
+
+      <!-- ================================================================ -->
+      <section class="section" id="when">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Когда пора переходить</span>
+            <h2>Когда локальной сети уже мало</h2>
+          </div>
+        </div>
+
+        <p>Локальный режим хорош, пока телефон и ПК находятся в одной сети. Вот ситуации, в которых он перестаёт помогать.</p>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 19.5V8l5.5-3.5L17.5 8v11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 19.5v-5h5v5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div><b>Телефон вне офиса</b><span>Кладовщик с телефоном на другом объекте, а ПК с МОСТом стоит в офисе. Локальная сеть до него не дотянется.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-4 8 4v11" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 20v-6h8v6M8 11h.01M12 11h.01M16 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Несколько площадок</b><span>Магазин, склад и офис в разных местах, а ПК с МОСТом один. Телефон должен работать на любой площадке.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10 6h4M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Мобильный интернет</b><span>Телефон работает через LTE, а Wi-Fi офиса не достаёт до склада или улицы. Локальный адрес ПК здесь недоступен.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5a10 10 0 0114 0M8 15.5a6 6 0 018 0M11 18.5a2 2 0 012 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>ПК и телефон в разных сетях</b><span>Разные подсети, гостевая Wi-Fi с изоляцией клиентов, VPN или отдельная сеть у точки доступа. Устройства просто не видят друг друга.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16M12 3.5c2.2 2.4 3.3 5.3 3.3 8.5S14.2 18.1 12 20.5C9.8 18.1 8.7 15.2 8.7 12S9.8 5.9 12 3.5z" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <div><b>Нужен результат вне офиса</b><span>Руководитель или кладовщик работает в другом месте, а результат должен вернуться на ПК, который остаётся включённым.</span></div>
+          </li>
+        </ul>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Не усложняйте</span>
+            <p>Если телефон и ПК стоят в одном офисе и видят друг друга по локальной сети, relay не нужен. Локальный режим проще, быстрее и не зависит от интернета.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Relay — это не «облако вместо ПК»</span>
+            <p>Он только передаёт задания и результаты между ПК и телефоном. Сканирование, папки <code>In</code>/<code>Out</code> и учёт остаются на вашем ПК.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="what-you-need">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Подготовка</span>
+            <h2>Что понадобится</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Ничего дополнительно покупать не нужно. Relay уже входит в интернет-режим МОСТа. Вот минимальный набор:</p>
+
+        <ul class="requirements">
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="12" rx="1.6" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>ПК с Windows 10 или 11 (x64)</b><span>Рабочий компьютер или ноутбук, на котором работает 1С. Он должен быть включён во время работы телефона.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>ZnakScan Bridge 1.3.22 или новее</b><span>Файл <code>ZnakScanBridge.exe</code> с GitHub Releases. Это и есть МОСТ.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 8.5c4.5-4 11.5-4 16 0M7 12c3-2.7 7-2.7 10 0M10 15.5c1.3-1.2 2.7-1.2 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <div><b>Интернет на ПК</b><span>Любой канал: проводной, Wi-Fi или мобильный роутер. Нужны только исходящие HTTPS-запросы.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>Android-телефон с ZnakScan</b><span>Приложение установлено и открывается. Нужна версия с вкладкой «Через интернет».</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 8.5c4.5-4 11.5-4 16 0M7 12c3-2.7 7-2.7 10 0M10 15.5c1.3-1.2 2.7-1.2 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <div><b>Интернет на телефоне</b><span>Wi-Fi или мобильный интернет. Сеть должна выпускать наружу HTTPS, а не только в локальную сеть.</span></div>
+          </li>
+          <li class="requirement">
+            <span class="requirement-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div><b>20–25 минут и тестовое задание</b><span>Лучше проверить на двух демонстрационных кодах, а не на рабочем документе в час пик.</span></div>
+          </li>
+        </ul>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Relay уже настроен в МОСТе</span>
+            <p>Адрес <code>https://relay.znakscan.vip</code> и ключ установки МОСТ подставляет сам. Вручную вводить адрес сервера и токен не нужно.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Одна сессия — один телефон</span>
+            <p>В одну интернет-сессию можно подключить только один телефон. Второй телефон в ту же сессию не пускается: для него нужна отдельная сессия или локальный режим.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Схема</span>
+            <h2>Как это работает</h2>
+          </div>
+        </div>
+
+        <p>МОСТ на ПК создаёт сессию на relay. Телефон входит в неё по QR или короткому коду. Дальше обе стороны сами спрашивают relay по HTTPS: «есть ли для меня новое задание или результат?». Входящие порты не открываются ни на ПК, ни на телефоне.</p>
+
+        <p class="flow-label">Обмен через интернет</p>
+        <div class="flow flow--three" role="img" aria-label="Схема: ПК с МОСТом и телефон обмениваются заданиями и результатами через облачный relay только исходящими HTTPS-запросами">
+          <div class="flow-card">
+            <span class="flow-kicker">1 · ПК</span>
+            <b>МОСТ</b>
+            <span>Создаёт сессию, шифрует задание и забирает результат</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>HTTPS<br>исходящий</span></div>
+          <div class="flow-card highlight">
+            <span class="flow-kicker">2 · Relay</span>
+            <b>Облачный сервер</b>
+            <span>Хранит шифротекст и метаданные, пока ПК не заберёт</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>HTTPS<br>исходящий</span></div>
+          <div class="flow-card">
+            <span class="flow-kicker">3 · Телефон</span>
+            <b>ZnakScan</b>
+            <span>Входит по QR или коду, берёт задание и отправляет результат</span>
+          </div>
+        </div>
+
+        <ul class="flow-note">
+          <li>Входящих портов нет</li>
+          <li>ПК должен быть включён</li>
+          <li>Интернет на обоих устройствах</li>
+          <li>Relay не хранит файлы навсегда</li>
+        </ul>
+
+        <h3>Что происходит с заданием</h3>
+        <ol>
+          <li>1С или вы кладёте файл <code>task_...csv</code> в папку <code>In</code>.</li>
+          <li>МОСТ шифрует задание и отправляет его на relay.</li>
+          <li>Телефон забирает задание, расшифровывает его и может работать офлайн.</li>
+          <li>После проверки телефон шифрует результат и отправляет его на relay.</li>
+          <li>МОСТ забирает результат в <code>Out</code>, а исходное задание перемещает в <code>Processed</code>.</li>
+        </ol>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Relay — не облачное хранилище</span>
+            <p>Задания и результаты живут на relay ограниченное время: до 24 часов или до подтверждения <code>ack</code> от МОСТа. Сессия живёт до 30 дней. Если ПК не заберёт файл, он удалится по сроку. Поэтому ПК должен быть включён.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">ПК обязателен</span>
+            <p>Если ПК выключен или МОСТ не запущен, телефон может показывать «Подключено»: сессия на relay ещё жива. Но задания не приходят, а результаты никто не забирает. Это главная причина «всё подключено, а ничего не работает».</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-1">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <span class="kicker">Шаг 1</span>
+            <h2>Включите интернет-режим на ПК</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Сначала создайте сессию на ПК. Пока её нет, телефону некуда подключаться.</p>
+
+        <ol>
+          <li>Откройте <b>ZnakScan Bridge</b> и вкладку <b>«Связь через интернет»</b>.</li>
+          <li>Поставьте галочку <b>«Включить связь через интернет»</b>. Адрес relay и ключ установки уже заданы.</li>
+          <li>Дождитесь строки <b>«Подключено. Отсканируйте QR телефоном или введите код»</b>.</li>
+          <li>МОСТ покажет QR и код из 8 символов. Передайте их телефону: покажите экран, отправьте фото или продиктуйте код.</li>
+          <li>Если QR или код попал к посторонним, нажмите <b>«Перевыпустить код»</b>. Старые QR и код перестанут работать.</li>
+        </ol>
+
+        <figure class="figure figure--pc">
+          <div class="figure-scroll">
+            <img src="img/step-01-pc-relay-off.png" width="1599" height="1149" alt="МОСТ, вкладка «Связь через интернет» до включения: галочка «Включить связь через интернет», пустая таблица телефонов" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Вкладка «Связь через интернет» до включения. Галочка «Включить связь через интернет» — вверху.</figcaption>
+        </figure>
+
+        <figure class="figure figure--pc">
+          <div class="figure-scroll">
+            <img src="img/step-01-pc-relay-session.png" width="1599" height="1149" alt="МОСТ создал интернет-сессию: QR, код из 8 символов и строка «Подключено. Отсканируйте QR телефоном или введите код»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Сессия создана: QR и код из 8 символов. Здесь показаны <b>демо-QR</b> и демо-код <code>K7M2-Q9XA</code> — они не для подключения.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Что внутри QR</span>
+            <p>В QR нет токена сессии: только адрес relay, код сессии, публичный ключ и его отпечаток. Приватный ключ ПК и токен сессии остаются на ПК. По QR телефон проверяет отпечаток ключа, а после подключения вы сверяете SAS.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не передавайте QR и код посторонним</span>
+            <p>Код и QR дают вход в сессию. Если они попали не туда, нажмите «Перевыпустить код»: старые перестанут работать, телефон придётся подключить заново.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-2">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <span class="kicker">Шаг 2</span>
+            <h2>Подключите телефон</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Телефон должен быть в интернете. Локальная сеть и Wi-Fi офиса больше не обязательны.</p>
+
+        <ol>
+          <li>На телефоне откройте <b>«Связь с ПК»</b> и вкладку <b>«Через интернет»</b>.</li>
+          <li>Введите 8-символьный код с ПК или нажмите <b>«QR с ПК»</b> и отсканируйте QR.</li>
+          <li>Нажмите <b>«Подключить»</b> и дождитесь строки <b>«Подключено · ZnakScan Bridge»</b>.</li>
+          <li>Сверьте код SAS: на ПК — <b>«Сверка с телефоном»</b>, на телефоне — <b>«Сверка с ПК»</b>. Коды должны совпасть.</li>
+        </ol>
+
+        <figure class="figure figure--phone">
+          <div class="figure-scroll">
+            <img src="img/step-02-phone-connect.png" width="1080" height="2305" alt="Экран «Связь с ПК», вкладка «Через интернет»: поле для 8-символьного кода, кнопки «Подключить» и «QR с ПК»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Экран подключения: код с ПК или QR. В демонстрационном примере введён код <code>K7M2-Q9XA</code>.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <div class="figure-scroll">
+            <img src="img/step-02-phone-connected.png" width="1080" height="2305" alt="Телефон подключён к компьютеру через интернет: строка «Подключено · ZnakScan Bridge», код сверки «Сверка с ПК: 3M5»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Подключено. «Сверка с ПК: 3M5» — демонстрационный код сверки; он должен совпасть с кодом на ПК.</figcaption>
+        </figure>
+
+        <figure class="figure figure--pc">
+          <div class="figure-scroll">
+            <img src="img/step-02-pc-sas.png" width="1599" height="1149" alt="МОСТ после подключения телефона: строка «Сверка с телефоном: 3M5», статус «на связи»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>На ПК после подключения появляется «Сверка с телефоном: 3M5». Это демо-значение; код должен совпасть с телефоном.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Зачем нужна сверка SAS</span>
+            <p>Короткий код считается из ключей обеих сторон. Relay его не знает. Если relay попытается подменить ключи, коды на ПК и телефоне не совпадут. Совпадение подтверждает, что вы говорите с нужным компьютером.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">SAS не совпал — не работайте</span>
+            <p>Нажмите на телефоне «Отключить». На ПК закройте сессию или нажмите «Перевыпустить код», затем подключите телефон заново и снова сверьте SAS. Если коды снова разные — не используйте эту сессию.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-3">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <span class="kicker">Шаг 3</span>
+            <h2>Задание и результат</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Дальше всё как в локальном режиме, только задание и результат идут через интернет.</p>
+
+        <ol>
+          <li>Положите файл <code>task_...csv</code> в папку <code>In</code> или отправьте его из 1С / Проводника. МОСТ сам передаст задание в сессию.</li>
+          <li>На телефоне откройте <b>«Связь с ПК» → «Через интернет»</b>, выберите задание в списке и нажмите <b>«Взять»</b>.</li>
+          <li>Отсканируйте коды. Приложение отметит найденное и покажет, чего не хватает.</li>
+          <li>Завершите проверку. Результат уйдёт на ПК, а на экране появится <b>«Результат отправлен на ПК»</b>.</li>
+        </ol>
+
+        <figure class="figure figure--phone">
+          <div class="figure-scroll">
+            <img src="img/step-03-phone-list.png" width="1080" height="2305" alt="Список заданий на телефоне, полученных через интернет: файл task_demo_relay_01.csv и кнопка «Взять»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Список заданий, полученных через relay. Задание можно взять с телефона в любом месте, где есть интернет.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <div class="figure-scroll">
+            <img src="img/step-03-phone-task.png" width="1080" height="2305" alt="Задание открыто на телефоне: task_demo_relay_01.csv, 2 позиции, 2 штуки, кнопка «Начать проверку»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Задание открыто: 2 позиции, 2 шт. Можно начинать проверку.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <div class="figure-scroll">
+            <img src="img/step-03-phone-scan.png" width="1080" height="2305" alt="Экран сканирования: найдено 1 код из 2, не хватает 1, демонстрационный лист с DataMatrix" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Сканирование: найдено 1 из 2. На кадре — демонстрационный лист, коды вымышленные.</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone">
+          <div class="figure-scroll">
+            <img src="img/step-03-phone-result.png" width="1080" height="2305" alt="Результат проверки на телефоне: требуется 2, найдено 1, не хватает 1; внизу «Результат отправлен на ПК»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Результат: найдено 1, не хватает 1. Внизу — «Результат отправлен на ПК».</figcaption>
+        </figure>
+
+        <figure class="figure figure--phone figure--narrow">
+          <div class="figure-scroll">
+            <img src="img/step-03-phone-sent.png" width="1080" height="400" alt="Нижняя часть экрана результата: «Результат отправлен на ПК» и кнопка «Продолжить проверку»" decoding="async">
+          </div>
+          <figcaption>Подтверждение отправки: результат ушёл на ПК.</figcaption>
+        </figure>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Телефон может работать без связи</span>
+            <p>Если задание уже загружено, сканировать можно без интернета. Результат останется в локальной очереди телефона и уйдёт, когда связь вернётся — пока сессия не истекла.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Не закрывайте сессию раньше времени</span>
+            <p>Если закрыть сессию на ПК до отправки результата, телефону будет некуда его отправить. Дождитесь строки «Результат отправлен на ПК» и проверьте <code>Out</code> на ПК.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="step-4">
+        <div class="section-heading">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <span class="kicker">Шаг 4</span>
+            <h2>Проверьте, что ПК забрал результат</h2>
+          </div>
+        </div>
+
+        <p class="step-intro">Результат считается доставленным, когда он появился на ПК. Одной строки «Подключено» на телефоне недостаточно.</p>
+
+        <ol>
+          <li>На вкладке <b>«Связь через интернет»</b> посмотрите строку <b>«Последняя передача»</b>: там должен быть файл результата.</li>
+          <li>Откройте вкладку <b>«Очередь»</b>. Счётчик «обработано сегодня» должен увеличиться, а ожидающих заданий — не остаться.</li>
+          <li>В папке <code>Out</code> появится файл <code>result_...csv</code>.</li>
+          <li>Исходное задание переместится в <code>Processed</code>.</li>
+        </ol>
+
+        <figure class="figure figure--pc">
+          <div class="figure-scroll">
+            <img src="img/step-04-pc-received.png" width="1796" height="1218" alt="МОСТ: строка «Последняя передача: получено result_task_demo_relay_01...csv», статус телефона «на связи»" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>«Последняя передача: получено …» — значит, МОСТ забрал результат с relay.</figcaption>
+        </figure>
+
+        <figure class="figure figure--pc">
+          <div class="figure-scroll">
+            <img src="img/step-04-pc-queue.png" width="1796" height="1218" alt="Вкладка «Очередь» в МОСТе: ожидают 0, в работе 0, обработано сегодня 1" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Очередь: обработано сегодня 1, ожидающих нет.</figcaption>
+        </figure>
+
+        <figure class="figure figure--explorer">
+          <div class="figure-scroll">
+            <img src="img/step-04-explorer-out.png" width="1520" height="335" alt="Проводник Windows: в папке Out лежит файл result_task_demo_relay_01_20261206-193315.csv" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>В папке <code>Out</code> появился <code>result_...csv</code>.</figcaption>
+        </figure>
+
+        <figure class="figure figure--explorer">
+          <div class="figure-scroll">
+            <img src="img/step-04-explorer-processed.png" width="1520" height="335" alt="Проводник Windows: в папке Processed лежит исходное задание task_demo_relay_01.csv" decoding="async">
+          </div>
+          <p class="figure-scroll-hint">Скриншот можно прокрутить в сторону.</p>
+          <figcaption>Исходное задание перемещено в <code>Processed</code>.</figcaption>
+        </figure>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">Если ПК был выключен</span>
+            <p>Результат мог остаться на relay. Включите ПК, запустите МОСТ и подождите: он заберёт файл при следующем опросе. Но помните: задание или результат живут на relay до 24 часов, потом удаляются.</p>
+          </div>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">1С читает Out как обычно</span>
+            <p>Relay не меняет формат файлов. Если 1С или другая программа забирает результаты из <code>Out</code>, для неё ничего не меняется.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="troubleshooting">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Разбор проблем</span>
+            <h2>Если не работает</h2>
+          </div>
+        </div>
+
+        <p>Сначала проверьте три вещи: ПК включён, МОСТ запущен, на телефоне и ПК есть интернет. Потом откройте нужный пункт.</p>
+
+        <div class="faq">
+          <details>
+            <summary>Телефон не подключается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> На телефоне «Нет связи с компьютером» или «Подключение не найдено — проверьте код».</p>
+              <p><b>Причина.</b> Код введён с ошибкой, сессия на ПК закрыта или истекла, нет интернета, relay недоступен или в сессию уже вошёл другой телефон.</p>
+              <p><b>Что сделать.</b> Проверьте код посимвольно. Убедитесь, что на ПК включён интернет-режим и сессия активна. Откройте сайт на телефоне — интернет должен работать. Если написано «Подключение уже занято», это второй телефон: создайте отдельную сессию.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Код не подходит / сессия истекла</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> «Подключение не найдено», «Подключение истекло — создайте новое на компьютере».</p>
+              <p><b>Причина.</b> Код от старой сессии, сессию закрыли, нажали «Перевыпустить код» или прошло 30 дней.</p>
+              <p><b>Что сделать.</b> На ПК создайте новую сессию или нажмите «Перевыпустить код». Введите на телефоне новый код. Старые QR и код после перевыпуска не работают.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>ПК выключен / МОСТ не запущен</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Телефон показывает «Подключено», но новых заданий нет. Или результат отправлен, а в <code>Out</code> пусто.</p>
+              <p><b>Причина.</b> Сессия на relay живёт до 30 дней, поэтому телефон может показывать подключение, даже если ПК спит или выключен. МОСТ не опрашивает relay и не забирает файлы.</p>
+              <p><b>Что сделать.</b> Включите ПК и запустите <code>ZnakScanBridge.exe</code>. Проверьте, что статус — «Через интернет». Дождитесь, пока МОСТ заберёт задание или результат. Не выключайте ПК, пока идёт работа.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Нет интернета на телефоне или ПК</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> «Нет связи с компьютером», задания не приходят, результат остаётся в очереди телефона.</p>
+              <p><b>Причина.</b> Wi-Fi без выхода в интернет, мобильный интернет выключен, VPN или прокси мешает, сеть блокирует HTTPS.</p>
+              <p><b>Что сделать.</b> Откройте любой сайт на телефоне и на ПК. Выключите VPN на время проверки. Переключите телефон с Wi-Fi на мобильный интернет или наоборот. На ПК проверьте, что браузер открывает <code>https://relay.znakscan.vip/health</code>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Relay недоступен</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> «Компьютер временно недоступен — попробуйте позже», «Слишком много запросов», ошибки 5xx.</p>
+              <p><b>Причина.</b> Технические работы или сбой relay, перегрузка, блокировка на стороне сети.</p>
+              <p><b>Что сделать.</b> Подождите и повторите. Проверьте <code>https://relay.znakscan.vip/health</code> на ПК. Если сервер отвечает 503 — подождите. Не пересоздавайте сессию сразу: старые задания могут стать недоступны.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Задание не приходит</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Файл лежит в <code>In</code>, но на телефоне список пуст.</p>
+              <p><b>Причина.</b> Файл называется не <code>task*</code>, открыт в Excel, лежит в подпапке, задание уже взято другим телефоном или МОСТ не отправил его в эту сессию.</p>
+              <p><b>Что сделать.</b> Проверьте имя и расширение файла, закройте Excel. Посмотрите «Очередь» и «Операции» на ПК. На телефоне нажмите «Проверить». Убедитесь, что телефон подключён именно к этой сессии.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Результат не возвращается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> Проверка закончена, но в <code>Out</code> ничего нет.</p>
+              <p><b>Причина.</b> Телефон не отправил результат из-за отсутствия интернета, сессия закрыта, ПК выключен или результат ещё лежит на relay.</p>
+              <p><b>Что сделать.</b> На телефоне проверьте строку «Результат отправлен на ПК». Если её нет — не закрывайте приложение и восстановите интернет. Включите ПК и МОСТ, подождите. Проверьте «Последняя передача» и <code>Out</code>. Помните про срок 24 часа.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Второй телефон не пускается</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> «Подключение уже занято другим телефоном».</p>
+              <p><b>Причина.</b> Одна сессия — один Bridge и один телефон. Второй телефон в ту же сессию не пускается.</p>
+              <p><b>Что сделать.</b> Создайте для второго телефона отдельную сессию, если МОСТ это позволяет, или используйте локальный режим. Не пытайтесь входить в ту же сессию повторно.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>SAS не совпал</summary>
+            <div class="faq-body">
+              <p><b>Симптом.</b> На ПК и телефоне разные коды сверки.</p>
+              <p><b>Причина.</b> Подмена ключей, старая сессия, телефон подключён к другому ПК или ошибка при подключении.</p>
+              <p><b>Что сделать.</b> Не работайте в этой сессии. На телефоне нажмите «Отключить», на ПК закройте сессию или перевыпустите код. Подключитесь заново и снова сверьте SAS. Если коды снова разные — не используйте сессию и обратитесь в поддержку.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="security">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Безопасность</span>
+            <h2>Безопасность и ограничения</h2>
+          </div>
+        </div>
+
+        <p>Relay — это транспорт между вашим ПК и телефоном. Он не получает доступ к вашему компьютеру и не хранит содержимое заданий в открытом виде. Вот что важно знать до запуска.</p>
+
+        <h3>Шифрование</h3>
+        <p>Обмен защищён сквозным шифрованием: <b>ECDH P-256 → HKDF-SHA256 → AES-256-GCM</b>. Для каждого направления свой ключ. Relay видит только шифротекст и метаданные сессии: идентификатор, роль, тип сообщения, размер и время. Имена файлов и содержимое задания лежат внутри шифротекста.</p>
+        <p>После подключения ПК и телефон показывают короткий код SAS. Он считается из ключей обеих сторон. Relay его не знает. Совпадение кодов подтверждает, что ключи не подменены.</p>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Что relay не видит</span>
+            <p>Содержимое заданий и результатов, коды маркировки, имена файлов, ФИО, e-mail, телефон, IP-адрес и User-Agent. В журналах relay остаются только идентификатор сессии, роль, тип, размер и статус. Устройство передаётся псевдонимом.</p>
+          </div>
+        </div>
+
+        <h3>Сроки и лимиты</h3>
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Что</th>
+                <th>Сколько живёт / сколько можно</th>
+                <th>Что это значит</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Задание или результат</td>
+                <td>24 часа</td>
+                <td>После подтверждения <code>ack</code> МОСТ удаляет сообщение. Если ПК не забрал — удалится по сроку.</td>
+              </tr>
+              <tr>
+                <td>Сессия</td>
+                <td>30 дней</td>
+                <td>Потом сессия истекает. Нужно создать новую и подключить телефон заново.</td>
+              </tr>
+              <tr>
+                <td>Файл</td>
+                <td>20 МБ по протоколу</td>
+                <td>В текущем МОСТе практический лимит файла в relay — 14 МБ, потому что файл кодируется в base64. Крупные файлы уменьшите.</td>
+              </tr>
+              <tr>
+                <td>Сообщения</td>
+                <td>200 в сутки на сессию</td>
+                <td>Это реальные задания и результаты. Не отправляйте мелкими порциями без необходимости.</td>
+              </tr>
+              <tr>
+                <td>ПК</td>
+                <td>Постоянно</td>
+                <td>Должен быть включён, а МОСТ — запущен. Relay не заменяет ПК и не забирает файлы вместо него.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <h3>Что relay не делает</h3>
+        <ul>
+          <li>Не хранит задания и результаты бессрочно: это не облачное хранилище и не архив.</li>
+          <li>Не сканирует коды и не заменяет приложение на телефоне.</li>
+          <li>Не даёт доступ к вашему ПК, папкам или 1С.</li>
+          <li>Не работает без включённого ПК и запущенного МОСТа.</li>
+        </ul>
+
+        <div class="callout callout--warn">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <div>
+            <span class="callout-label">ПК — обязательная часть схемы</span>
+            <p>Если ПК выключен, relay не заберёт результат и не отдаст новое задание. Телефон может показывать «Подключено», но это только живая сессия, а не присутствие ПК. Проверяйте ПК, а не только экран телефона.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="compare">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Выбор режима</span>
+            <h2>Что выбрать: локально или relay</h2>
+          </div>
+        </div>
+
+        <p>Оба режима используют один и тот же МОСТ и одни и те же папки <code>In</code>/<code>Out</code>. Разница только в том, как задание добирается до телефона.</p>
+
+        <div class="table-wrap">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th>Критерий</th>
+                <th>Локально</th>
+                <th>Relay</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Где телефон</td>
+                <td>В одной сети с ПК</td>
+                <td>В любом месте, где есть интернет</td>
+              </tr>
+              <tr>
+                <td>Интернет</td>
+                <td>Не нужен</td>
+                <td>Нужен на ПК и на телефоне</td>
+              </tr>
+              <tr>
+                <td>Скорость</td>
+                <td>Обычно быстрее</td>
+                <td>Зависит от качества связи</td>
+              </tr>
+              <tr>
+                <td>ПК включён</td>
+                <td>Да</td>
+                <td>Да, обязательно</td>
+              </tr>
+              <tr>
+                <td>Несколько телефонов</td>
+                <td>Да, каждый берёт своё задание</td>
+                <td>Одна сессия — один телефон</td>
+              </tr>
+              <tr>
+                <td>Настройка</td>
+                <td>Проще: сеть и сопряжение</td>
+                <td>Ещё сессия, код и сверка SAS</td>
+              </tr>
+              <tr>
+                <td>Ограничения</td>
+                <td>Только локальная сеть</td>
+                <td>24 ч на сообщение, 30 дней на сессию, 20 МБ, 200 сообщений в сутки</td>
+              </tr>
+              <tr>
+                <td>Когда выбирать</td>
+                <td>Офис или склад рядом с ПК</td>
+                <td>Телефон уезжает, несколько площадок, мобильный интернет</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">На телефоне таблицу можно прокрутить в сторону.</p>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Практическое правило</span>
+            <p>Если телефон и ПК в одном здании и видят друг друга по сети, оставайтесь на локальном режиме. Relay включайте тогда, когда телефон действительно уезжает или сети разные. Не включайте его «на всякий случай».</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="section" id="checklist">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Финальная проверка</span>
+            <h2>Чек-лист и ссылки</h2>
+          </div>
+        </div>
+
+        <p>Пройдите по пунктам перед первым рабочим сканированием через интернет. Галочки можно ставить прямо на странице.</p>
+
+        <ul class="checklist">
+          <li><label class="check-item"><input type="checkbox"><span>ПК включён, <code>ZnakScanBridge.exe</code> 1.3.22 или новее запущен.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>На ПК открыта вкладка «Связь через интернет», сессия создана.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>На ПК и телефоне есть интернет, VPN на время проверки выключен.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Телефон подключён, статус «Подключено · ZnakScan Bridge».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Код SAS на ПК и телефоне совпал.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Файл <code>task_...csv</code> лежит в <code>In</code> и не открыт в Excel.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Телефон взял задание, отсканировал коды и отправил результат.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>На ПК появилась строка «Последняя передача: получено …».</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>В <code>Out</code> есть <code>result_...csv</code>, в <code>Processed</code> — исходное задание.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Для второго телефона предусмотрена отдельная сессия или локальный режим.</span></label></li>
+          <li><label class="check-item"><input type="checkbox"><span>Кладовщик знает: если ПК выключат, новые задания и результаты остановятся.</span></label></li>
+        </ul>
+
+        <div class="link-grid">
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">
+            <b>МОСТ на GitHub</b>
+            <span>Описание, документация и формат файлов.</span>
+            <span class="ext">github.com/ghsns/znakscan-bridge</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge/releases" target="_blank" rel="noopener noreferrer">
+            <b>Все релизы</b>
+            <span>История версий и файлы для скачивания.</span>
+            <span class="ext">github.com/ghsns/znakscan-bridge/releases</span>
+          </a>
+          <a class="link-card" href="https://github.com/ghsns/znakscan-bridge/releases/latest/download/ZnakScanBridge.exe" target="_blank" rel="noopener noreferrer">
+            <b>Скачать exe напрямую</b>
+            <span>Последняя версия <code>ZnakScanBridge.exe</code>.</span>
+            <span class="ext">latest/download/ZnakScanBridge.exe</span>
+          </a>
+          <a class="link-card" href="#" title="Ссылка-заглушка: страница приложения в RuStore появится позже">
+            <b>Приложение в RuStore</b>
+            <span>Ссылка на страницу приложения появится позже.</span>
+            <span class="ext">скоро</span>
+          </a>
+          <a class="link-card" href="#" title="Ссылка-заглушка: контакты поддержки появятся позже">
+            <b>Поддержка</b>
+            <span>Контакты появятся позже. Пока — раздел «Если не работает».</span>
+            <span class="ext">скоро</span>
+          </a>
+        </div>
+
+        <div class="hero-actions print-hide">
+          <button class="btn btn-primary" type="button" data-print>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 18v3h10v-3M6 9h12a2 2 0 012 2v5h-4M4 16V11a2 2 0 012-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Печать / сохранить в PDF
+          </button>
+        </div>
+
+        <div class="callout callout--info">
+          <span class="callout-icon" aria-hidden="true">i</span>
+          <div>
+            <span class="callout-label">Совет</span>
+            <p>Сохраните страницу в PDF и положите рядом с рабочим местом. Перед первой сменой пройдите весь цикл на демонстрационном задании из двух кодов.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="toc-desktop" aria-label="Оглавление">
+      <p class="toc-title">Содержание</p>
+      <ol class="toc-list">
+        <li><a href="#when"><span class="num">01</span>Когда локальной сети уже мало</a></li>
+        <li><a href="#what-you-need"><span class="num">02</span>Что понадобится</a></li>
+        <li><a href="#how-it-works"><span class="num">03</span>Как это работает</a></li>
+        <li><a href="#step-1"><span class="num">04</span>Шаг 1. Включите интернет-режим на ПК</a></li>
+        <li><a href="#step-2"><span class="num">05</span>Шаг 2. Подключите телефон</a></li>
+        <li><a href="#step-3"><span class="num">06</span>Шаг 3. Задание и результат</a></li>
+        <li><a href="#step-4"><span class="num">07</span>Шаг 4. Проверьте, что ПК забрал результат</a></li>
+        <li><a href="#troubleshooting"><span class="num">08</span>Если не работает</a></li>
+        <li><a href="#security"><span class="num">09</span>Безопасность и ограничения</a></li>
+        <li><a href="#compare"><span class="num">10</span>Что выбрать: локально или relay</a></li>
+        <li><a href="#checklist"><span class="num">11</span>Чек-лист и ссылки</a></li>
+      </ol>
+      <p class="toc-note">Страница работает офлайн. Все картинки — локальные файлы.</p>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>ZnakScan · Relay: телефон далеко от ПК</strong>
+          <p>Инструкция для владельца склада, кладовщика или 1С-специалиста. Показывает, когда локальной сети мало и как подключить телефон через интернет, не открывая входящие порты.</p>
+        </div>
+        <div class="footer-links" aria-label="Полезные ссылки">
+          <a href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">МОСТ</a>
+          <a href="https://github.com/ghsns/znakscan-bridge/releases" target="_blank" rel="noopener noreferrer">Релизы</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: страница приложения появится позже">Приложение ZnakScan</a>
+          <a href="#" class="stub" title="Ссылка-заглушка: раздел поддержки появится позже">Поддержка</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Версия страницы 1.0 · 6 декабря 2026</span>
+        <span>Названия пунктов могут отличаться. Демо-код, QR и коды маркировки не предназначены для реального подключения.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var printButtons = document.querySelectorAll('[data-print]');
+      var states = [];
+
+      for (var i = 0; i < printButtons.length; i++) {
+        printButtons[i].addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Ссылка «Открыть крупнее» у каждого скриншота.
+      var figures = document.querySelectorAll('.figure');
+      for (var f = 0; f < figures.length; f++) {
+        var img = figures[f].querySelector('img');
+        var caption = figures[f].querySelector('figcaption');
+        if (!img || !caption || caption.querySelector('.zoom-link')) {
+          continue;
+        }
+        var zoom = document.createElement('a');
+        zoom.className = 'zoom-link';
+        zoom.href = img.getAttribute('src');
+        zoom.target = '_blank';
+        zoom.rel = 'noopener';
+        zoom.textContent = 'Открыть крупнее';
+        caption.appendChild(document.createTextNode(' '));
+        caption.appendChild(zoom);
+      }
+
+      window.addEventListener('beforeprint', function () {
+        var details = document.querySelectorAll('details');
+        states = [];
+        for (var j = 0; j < details.length; j++) {
+          states.push(details[j].open);
+          details[j].open = true;
+        }
+      });
+
+      window.addEventListener('afterprint', function () {
+        var details = document.querySelectorAll('details');
+        for (var k = 0; k < details.length; k++) {
+          details[k].open = states[k] || false;
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
