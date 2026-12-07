@@ -202,13 +202,13 @@
               <h3>Расширение браузера</h3>
             </div>
             <span class="option-tag">Chrome · Opera · Edge · Яндекс</span>
-            <p>Архив <code>cz-token-ext-1.1.6.zip</code>. Загружается как распакованное расширение, работает на <code>markirovka.crpt.ru</code> и показывает панель с QR.</p>
+            <p>Устанавливается из <a href="https://chromewebstore.google.com/detail/klmmpccagokfopgmfmcbdmndchlbmhlg" target="_blank" rel="noopener noreferrer">Chrome Web Store</a> или из архива <code>cz-token-ext-1.1.6.zip</code>. Работает на <code>markirovka.crpt.ru</code> и показывает панель с QR.</p>
             <ul class="option-list">
               <li>Один клик по иконке — панель уже на странице ЧЗ.</li>
               <li>Не нужно открывать PowerShell.</li>
               <li>Нужен КриптоПро ЭЦП Browser Plug-in, а не только CSP.</li>
             </ul>
-            <p class="option-foot"><b>Кому:</b> если браузер поддерживается и можно включить режим разработчика или установить расширение из магазина.</p>
+            <p class="option-foot"><b>Кому:</b> если браузер поддерживается и разрешена установка расширений из магазина (или из ZIP, если магазин недоступен).</p>
           </article>
         </div>
 
@@ -442,6 +442,13 @@
 
         <p class="step-intro">Расширение работает на странице <code>markirovka.crpt.ru</code>: вы выбираете сертификат, нажимаете кнопку и получаете QR. Закрытый ключ и PIN обрабатывает КриптоПро.</p>
 
+        <div class="callout callout--info">
+          <p><b>Быстрая установка.</b> Расширение опубликовано в
+          <a href="https://chromewebstore.google.com/detail/klmmpccagokfopgmfmcbdmndchlbmhlg" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>.
+          Нажмите «Установить» — ZIP и режим разработчика не нужны. Шаги ниже
+          описывают установку из архива, если магазин недоступен.</p>
+        </div>
+
         <ul class="requirements">
           <li class="requirement">
             <span class="requirement-icon" aria-hidden="true">
@@ -472,7 +479,7 @@
         <article class="method-step method-step--b">
           <div class="method-step-head">
             <span class="method-step-num" aria-hidden="true">1</span>
-            <h3>Скачайте архив расширения</h3>
+            <h3>Запасной способ: архив расширения</h3>
           </div>
           <p>Возьмите <code>cz-token-ext-1.1.6.zip</code> со страницы релиза. Внутри должен быть <code>manifest.json</code>.</p>
 
@@ -723,7 +730,7 @@
             <summary>Режим разработчика запрещён</summary>
             <div class="faq-body">
               <p><span class="label">Причина</span>Корпоративная политика браузера запрещает загрузку распакованных расширений.</p>
-              <p><span class="label">Что сделать</span>Не обходите запрет. Используйте PowerShell-скрипт или согласуйте установку с ИТ-специалистом. Если появится версия в магазине, политика может разрешать установку из магазина.</p>
+              <p><span class="label">Что сделать</span>Не обходите запрет. Установите расширение из <a href="https://chromewebstore.google.com/detail/klmmpccagokfopgmfmcbdmndchlbmhlg" target="_blank" rel="noopener noreferrer">Chrome Web Store</a> — корпоративная политика может разрешать магазинную установку. Если и это запрещено, используйте PowerShell-скрипт или согласуйте установку с ИТ-специалистом.</p>
             </div>
           </details>
 
@@ -784,9 +791,14 @@
             <span>Страница релиза и архив <code>cz-token-ps-1.3.zip</code>.</span>
             <span class="ext">releases/tag/ps-v1.3</span>
           </a>
+          <a class="link-card" href="https://chromewebstore.google.com/detail/klmmpccagokfopgmfmcbdmndchlbmhlg" target="_blank" rel="noopener noreferrer">
+            <b>Chrome Web Store</b>
+            <span>Расширение «Токен True API для ЧЗ» — установка в один клик.</span>
+            <span class="ext">chromewebstore.google.com</span>
+          </a>
           <a class="link-card" href="https://github.com/ghsns/znakscan-cz-token/releases/tag/ext-v1.1.6" target="_blank" rel="noopener noreferrer">
-            <b>Расширение 1.1.6</b>
-            <span>Страница релиза и архив <code>cz-token-ext-1.1.6.zip</code>.</span>
+            <b>Расширение 1.1.6 (ZIP)</b>
+            <span>Запасной вариант: страница релиза и архив <code>cz-token-ext-1.1.6.zip</code>.</span>
             <span class="ext">releases/tag/ext-v1.1.6</span>
           </a>
           <a class="link-card" href="https://telegra.ph/Kak-poluchit-QR-kod-tokena-CHestnogo-ZNAKa-cherez-PowerShell-11-30" target="_blank" rel="noopener noreferrer">
