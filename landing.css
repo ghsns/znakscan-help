@@ -154,7 +154,7 @@ h2 {
   grid-template-columns: minmax(0, 1fr) 24px;
   gap: 16px;
   align-items: center;
-  margin-top: 18px;
+  margin: 0 0 18px;
   padding: 16px 18px;
   background: var(--accent-soft);
   border: 1px solid #b9dcc8;
