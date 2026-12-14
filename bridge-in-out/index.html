@@ -85,7 +85,7 @@
           <li><a href="#step-6"><span class="num">08</span>Шаг 6. Отсканируйте и отправьте</a></li>
           <li><a href="#step-7"><span class="num">09</span>Шаг 7. Проверьте Out и Processed</a></li>
           <li><a href="#troubleshooting"><span class="num">10</span>Если не работает</a></li>
-          <li><a href="#relay"><span class="num">11</span>Когда нужен relay</a></li>
+          <li><a href="#relay"><span class="num">11</span>Когда нужен сервер-ретранслятор</a></li>
           <li><a href="#checklist"><span class="num">12</span>Чек-лист и ссылки</a></li>
         </ol>
       </details>
@@ -888,23 +888,23 @@ code;name;gtin;cell;required;found;status
         <div class="section-heading">
           <div>
             <span class="kicker">Следующий уровень</span>
-            <h2>Когда нужен relay</h2>
+            <h2>Когда нужен сервер-ретранслятор</h2>
           </div>
         </div>
 
-        <p>Локальный режим работает, пока телефон и ПК в одной локальной сети. Если телефон уезжает на другой объект или должен работать через интернет, нужен <b>relay</b> — связь через интернет-сервер.</p>
+        <p>Локальный режим работает, пока телефон и ПК в одной локальной сети. Если телефон уезжает на другой объект или должен работать через интернет, нужен <b>сервер-ретранслятор</b> — промежуточный сервер в интернете.</p>
 
         <div class="bridge-card">
-          <h3>Relay нужен, если:</h3>
+          <h3>Сервер-ретранслятор нужен, если:</h3>
           <ul>
             <li>телефон находится вне офиса и не рядом с ПК;</li>
             <li>у вас несколько объектов или складов;</li>
             <li>нужно работать через мобильный интернет;</li>
             <li>ПК и телефон не могут быть в одной локальной сети.</li>
           </ul>
-          <p>Relay — это исходящее HTTPS-соединение. Порты наружу открывать не нужно. В этой инструкции relay не настраивается: сначала доведите до стабильной работы локальный режим.</p>
+          <p>Сервер-ретранслятор работает по исходящему HTTPS-соединению. Порты наружу открывать не нужно. В этой инструкции он не настраивается: сначала доведите до стабильной работы локальный режим.</p>
           <a class="bridge-link" href="https://github.com/ghsns/znakscan-bridge" target="_blank" rel="noopener noreferrer">
-            Описание МОСТа и relay на GitHub
+            Описание МОСТа и сервера-ретранслятора на GitHub
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -913,7 +913,7 @@ code;name;gtin;cell;required;found;status
           <span class="callout-icon" aria-hidden="true">i</span>
           <div>
             <span class="callout-label">Не усложняйте</span>
-            <p>Если телефон и ПК стоят в одном офисе, relay не нужен. Локальный режим проще, быстрее и не зависит от интернета.</p>
+            <p>Если телефон и ПК стоят в одном офисе, сервер-ретранслятор не нужен. Локальный режим проще, быстрее и не зависит от интернета.</p>
           </div>
         </div>
       </section>
@@ -1000,7 +1000,7 @@ code;name;gtin;cell;required;found;status
         <li><a href="#step-6"><span class="num">08</span>Шаг 6. Отсканируйте и отправьте</a></li>
         <li><a href="#step-7"><span class="num">09</span>Шаг 7. Проверьте Out и Processed</a></li>
         <li><a href="#troubleshooting"><span class="num">10</span>Если не работает</a></li>
-        <li><a href="#relay"><span class="num">11</span>Когда нужен relay</a></li>
+        <li><a href="#relay"><span class="num">11</span>Когда нужен сервер-ретранслятор</a></li>
         <li><a href="#checklist"><span class="num">12</span>Чек-лист и ссылки</a></li>
       </ol>
       <p class="toc-note">Страница работает офлайн. Все картинки — локальные файлы.</p>
